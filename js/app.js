@@ -1,4 +1,4 @@
-import { TEXT, CERTS } from './content.js?v=3';
+import { TEXT, CERTS } from './content.js?v=4';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
