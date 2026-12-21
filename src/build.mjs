@@ -1,7 +1,7 @@
 // Writes index.html from js/content.js. Run: node src/build.mjs
 import { writeFileSync } from 'node:fs';
 import { TEXT } from '../js/content.js';
-const V = 9, T = TEXT.en;
+const V = 10, T = TEXT.en;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const t = (tag, k, c = '') => `<${tag}${c ? ` class="${c}"` : ''} data-t="${k}">${esc(T[k])}</${tag}>`;
 const img = (f, k, w, h, c = '') => `<img src="assets/${f}" data-alt="${k}" alt="${esc(T[k])}" width="${w}" height="${h}" loading="lazy" decoding="async"${c ? ` class="${c}"` : ''}>`;
@@ -42,6 +42,8 @@ const cards = [
 ];
 const bars = `<div class="bars" dir="ltr">${[['Macro F1', '95.26%'], ['Critical drift recall', '96.95%'], ['Coverage', '98.53%']].map(([n, v]) => `<div><span>${n}</span><b>${v}</b><i style="--v:${v}"></i></div>`).join('')}${t('p', 'amaTest')}</div>`;
 const more = [
+  ['showroom', 'showT', 'showroom', 'showLabel', img('showroom-dashboard.webp', 'altShow', 1920, 1200), out('https://saahar2001.github.io/showroom-sales-analytics/', 'openDash') + out('https://github.com/Saahar2001/showroom-sales-analytics', 'viewCode')],
+  ['odoo', 'odooT', 'odooMod', 'odooLabel', img('odoo-showroom-crm.webp', 'altOdoo', 1920, 1200), out('https://github.com/Saahar2001/odoo-showroom-crm', 'viewCode')],
   ['amanah', 'amaT', 'amanah', 'amaLabel', bars, out('https://github.com/Saahar2001/Amanah-', 'viewCode')],
   ['tourism', 'tourT', 'tour', 'tourLabel', img('tourism-planner.webp', 'altTour', 1920, 1200), out('https://github.com/Saahar2001/Adaptive-AI-Tourism-Planner', 'viewCode')],
   ['mersal', 'merT', 'mersal', 'merLabel', img('mersal-ui.webp', 'altMer', 1190, 744), ''],
