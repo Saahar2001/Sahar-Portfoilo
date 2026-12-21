@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سحر سلطان، أعمال تحليل البيانات و Odoo</title>
+<meta name="description" content="مشروعان شخصيان مترابطان: تحليل مبيعات معرض سيارات مع لوحة تفاعلية، وموديول CRM للمعارض على Odoo 17.">
+<meta name="theme-color" content="#060d1f">
+<link rel="canonical" href="https://saahar2001.github.io/Sahar-Portfoilo/data-odoo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="سحر سلطان، أعمال تحليل البيانات و Odoo">
+<meta property="og:description" content="مشروعان شخصيان مترابطان: تحليل مبيعات معرض سيارات مع لوحة تفاعلية، وموديول CRM للمعارض على Odoo 17.">
+<meta property="og:url" content="https://saahar2001.github.io/Sahar-Portfoilo/data-odoo/">
+<meta property="og:image" content="https://saahar2001.github.io/Sahar-Portfoilo/assets/work/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?v=10" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Instrument+Sans:wght@400;500;600&family=Markazi+Text:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#060d1f;--ink:#0c1d3c;--text:#2b3d5c;--soft:#51627e;--line:#d0dbe8;--paper:#f4f7fb;--gold:#f2d8a2;--amber:#8a5d10;--blue:#1c3b70;
+--pad:clamp(20px,5vw,72px);--body:"Instrument Sans","Noto Sans Arabic",system-ui,sans-serif;--display:"Fraunces","Markazi Text",Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--night);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 1rem/1.7 var(--body);color:var(--ink);background:var(--paper);overflow-x:clip}[dir=rtl] body{line-height:1.9}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid #ffb347;outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4,.pair dd,.steps li::before{font-family:var(--display);font-weight:340;font-synthesis:none;font-variant-numeric:lining-nums;letter-spacing:-.018em}
+h1,h2,h3,h4{text-wrap:balance}[dir=rtl] :is(h1,h2,h3,h4){font-weight:600;letter-spacing:0}[dir=rtl] :is(h3,h4){font-family:"Markazi Text","Fraunces",Georgia,serif}
+.wrap{width:min(100%,1180px);margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:fixed;inset-inline-start:16px;top:-90px;z-index:20;background:#fff;color:var(--ink);padding:10px 18px;border-radius:10px}.skip:focus{top:12px}
+
+/* Night: the top of the page and the passage between the two projects */
+.night{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#050b1b,#0a1936 62%,#12284f)}
+.night::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(38% 30% at 22% 20%,rgba(104,214,196,.14),transparent 70%),radial-gradient(34% 28% at 78% 12%,rgba(128,110,255,.18),transparent 70%)}
+.night>.wrap{position:relative}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.22rem/1 var(--display);white-space:nowrap}[dir=rtl] .me{font-size:1.6rem;font-weight:600}
+.mark{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mark .sun{fill:var(--gold);stroke:none}
+#lang{min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(6,13,31,.6);color:inherit;font:500 .95rem/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
+#lang:hover{background:#fff;color:var(--ink)}
+.hero .in{padding-block:clamp(24px,min(5vw,7vh),72px) clamp(52px,8vw,104px);max-width:44rem}
+h1{font-size:clamp(2.5rem,min(6.4vw,11vh),4.8rem);line-height:1.05}[dir=rtl] h1{font-size:clamp(3rem,min(7.6vw,13vh),5.8rem);line-height:1.15}
+.lead{margin-top:20px;font-size:clamp(1.05rem,1.3vw,1.22rem);color:#dbe6f3}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid rgba(255,255,255,.55);border-radius:99px;text-decoration:none;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.jump a:first-child{background:var(--gold);border-color:var(--gold);color:var(--ink)}.jump a:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.crystal{position:absolute;inset-inline-end:-150px;top:50%;width:560px;height:560px;margin-top:-280px;fill:none;overflow:visible;opacity:.5;pointer-events:none}
+.crystal .arms{stroke:#dfeaf6;stroke-width:1.6;stroke-linecap:round}.crystal .hex,.crystal .orbit{stroke:rgba(223,234,246,.3);stroke-width:1.2}
+.crystal circle:not(.orbit){fill:#fff}.crystal .core,.crystal .sat circle{fill:var(--gold)}
+@media (max-width:899px){.crystal{inset-inline-end:-170px;top:auto;bottom:-190px;width:380px;height:380px;margin:0;opacity:.3}}
+
+/* The two projects, on paper */
+.proj{padding-block:clamp(56px,8vw,112px)}
+.head{display:grid;gap:clamp(26px,4vw,56px);align-items:center}
+@media (min-width:900px){.head{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+h2{font-size:clamp(2rem,3.9vw,3.2rem);line-height:1.12}[dir=rtl] h2{font-size:clamp(2.5rem,4.8vw,4rem);line-height:1.2}
+.credit{margin-top:8px;color:var(--soft)}
+.say{margin-top:16px;color:var(--text)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:600 1rem/1.2 var(--body);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.shot{display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}.shot img{width:100%}
+figcaption{margin-top:10px;color:var(--soft);font-size:.92rem}
+h3{margin-top:clamp(48px,7vw,84px);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}[dir=rtl] h3{font-size:clamp(1.9rem,3vw,2.6rem)}
+.finds,.adds{display:grid;gap:0 clamp(28px,5vw,72px);margin-top:14px}
+@media (min-width:900px){.finds{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){.adds{grid-template-columns:1fr 1fr}}@media (min-width:1080px){.adds{grid-template-columns:1fr 1fr 1fr}}
+.finds>li,.adds>li{padding-block:24px;border-top:1px solid var(--line)}
+h4{font-size:1.34rem;line-height:1.3}[dir=rtl] h4{font-size:1.7rem;line-height:1.35}
+.finds p{margin-top:8px;color:var(--text)}.finds .aside{color:var(--soft);font-size:.92rem}
+.adds b{display:block;font-weight:600}.adds p{margin-top:4px;color:var(--text)}
+
+/* Bars: one colour, every value written beside its bar */
+.chart{margin-top:18px}.chart figcaption{margin:0 0 10px;font-weight:600;color:var(--ink)}
+.bars{display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 3.3em;align-items:center;gap:10px;font-size:.95rem;line-height:1.35}
+.bars i{display:block;height:14px;width:calc(var(--v)*1%);min-width:2px;border-radius:0 4px 4px 0;background:var(--blue)}[dir=rtl] .bars i{border-radius:4px 0 0 4px}
+.bars b{font-weight:600;font-variant-numeric:tabular-nums;text-align:end}
+
+/* A real sequence, so it is numbered */
+.steps{display:grid;gap:26px clamp(20px,3vw,40px);margin-top:22px;counter-reset:s}
+@media (min-width:640px){.steps{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:s;padding-top:14px;border-top:1px solid var(--ink)}
+.steps li::before{content:counter(s);display:block;font-size:2rem;line-height:1;color:var(--amber)}
+.steps b{display:block;margin-top:10px;font-weight:600}.steps p{margin-top:4px;color:var(--text)}
+.tools{margin-top:28px;color:var(--soft)}
+
+.bridge{padding-block:clamp(56px,8vw,104px)}
+.bridge .wrap{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+@media (min-width:900px){.bridge .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.bridge p{margin-top:16px;max-width:40rem;font-size:clamp(1.05rem,1.3vw,1.2rem);color:#dbe6f3}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px)}
+.pair div{padding-top:14px;border-top:1px solid rgba(255,255,255,.3)}
+.pair dd{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;color:var(--gold)}.pair dt{margin-top:10px;color:#dbe6f3;font-size:.95rem;line-height:1.5}
+
+.gal{display:grid;gap:clamp(24px,3vw,40px);margin-top:22px}@media (min-width:760px){.gal{grid-template-columns:1fr 1fr}}
+
+/* Dawn: who I am and how to reach me */
+.dawn{padding-top:clamp(56px,8vw,104px);background:linear-gradient(var(--paper),#f7efe9 30%,#fbe6d6 68%,#f9d2bb)}
+.dawn .say{max-width:42rem;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.note{margin-top:26px;max-width:42rem;color:#4a4f63;font-size:.92rem}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:clamp(44px,6vw,80px);padding-block:22px;border-top:1px solid rgba(12,29,60,.18);font-size:.92rem;color:#3a4a66}
+footer .mark{width:22px;height:22px}footer .mark .sun{fill:#d9a441}footer span:last-child{margin-inline-start:auto}
+@media print{.night{color:var(--ink);background:none}.night::before,.crystal,#lang,.jump{display:none}.lead,.bridge p,.pair dt{color:var(--text)}.pair dd{color:var(--ink)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#analysis"><span class="ar" lang="ar">انتقال إلى المشاريع</span><span class="en" lang="en">Skip to the projects</span></a>
+<header class="night hero">
+<svg class="crystal" viewBox="-200 -200 400 400" aria-hidden="true"><circle class="orbit" r="191"/><path class="hex" d="M0 -78L67.5 -39L67.5 39L0 78L-67.5 39L-67.5 -39Z"/><path class="arms" pathLength="1" d="M0 -26L0 -176M0 -78L-46.8 -105M0 -78L46.8 -105M0 -124L-31.2 -142M0 -124L31.2 -142M0 -154L-15.6 -163M0 -154L15.6 -163M22.5 -13L152.4 -88M67.5 -39L67.5 -93M67.5 -39L114.3 -12M107.4 -62L107.4 -98M107.4 -62L138.6 -44M133.4 -77L133.4 -95M133.4 -77L149 -68M22.5 13L152.4 88M67.5 39L114.3 12M67.5 39L67.5 93M107.4 62L138.6 44M107.4 62L107.4 98M133.4 77L149 68M133.4 77L133.4 95M0 26L0 176M0 78L46.8 105M0 78L-46.8 105M0 124L31.2 142M0 124L-31.2 142M0 154L15.6 163M0 154L-15.6 163M-22.5 13L-152.4 88M-67.5 39L-67.5 93M-67.5 39L-114.3 12M-107.4 62L-107.4 98M-107.4 62L-138.6 44M-133.4 77L-133.4 95M-133.4 77L-149 68M-22.5 -13L-152.4 -88M-67.5 -39L-114.3 -12M-67.5 -39L-67.5 -93M-107.4 -62L-138.6 -44M-107.4 -62L-107.4 -98M-133.4 -77L-149 -68M-133.4 -77L-133.4 -95"/><circle cx="0" cy="-176" r="5" class="tip" style="--d:0s"/><circle cx="0" cy="-78" r="2.8" style="--d:1.7999999999999998s"/><circle cx="-46.8" cy="-105" r="3.4" style="--d:3s"/><circle cx="46.8" cy="-105" r="3.4" style="--d:1.2s"/><circle cx="-31.2" cy="-142" r="2.6" style="--d:0s"/><circle cx="31.2" cy="-142" r="2.6" style="--d:2.4s"/><circle cx="152.4" cy="-88" r="5" class="tip" style="--d:1.2s"/><circle cx="67.5" cy="-39" r="2.8" style="--d:1.7999999999999998s"/><circle cx="67.5" cy="-93" r="3.4" style="--d:0.6s"/><circle cx="114.3" cy="-12" r="3.4" style="--d:3s"/><circle cx="107.4" cy="-98" r="2.6" style="--d:0.6s"/><circle cx="138.6" cy="-44" r="2.6" style="--d:3.5999999999999996s"/><circle cx="152.4" cy="88" r="5" class="tip" style="--d:3s"/><circle cx="67.5" cy="39" r="2.8" style="--d:1.7999999999999998s"/><circle cx="114.3" cy="12" r="3.4" style="--d:0s"/><circle cx="67.5" cy="93" r="3.4" style="--d:1.2s"/><circle cx="138.6" cy="44" r="2.6" style="--d:3s"/><circle cx="107.4" cy="98" r="2.6" style="--d:0s"/><circle cx="0" cy="176" r="5" class="tip" style="--d:1.2s"/><circle cx="0" cy="78" r="2.8" style="--d:3.5999999999999996s"/><circle cx="46.8" cy="105" r="3.4" style="--d:0s"/><circle cx="-46.8" cy="105" r="3.4" style="--d:1.2s"/><circle cx="31.2" cy="142" r="2.6" style="--d:0s"/><circle cx="-31.2" cy="142" r="2.6" style="--d:1.2s"/><circle cx="-152.4" cy="88" r="5" class="tip" style="--d:0s"/><circle cx="-67.5" cy="39" r="2.8" style="--d:3.5999999999999996s"/><circle cx="-67.5" cy="93" r="3.4" style="--d:2.4s"/><circle cx="-114.3" cy="12" r="3.4" style="--d:0.6s"/><circle cx="-107.4" cy="98" r="2.6" style="--d:3.5999999999999996s"/><circle cx="-138.6" cy="44" r="2.6" style="--d:3s"/><circle cx="-152.4" cy="-88" r="5" class="tip" style="--d:0.6s"/><circle cx="-67.5" cy="-39" r="2.8" style="--d:1.7999999999999998s"/><circle cx="-114.3" cy="-12" r="3.4" style="--d:1.2s"/><circle cx="-67.5" cy="-93" r="3.4" style="--d:0.6s"/><circle cx="-138.6" cy="-44" r="2.6" style="--d:3.5999999999999996s"/><circle cx="-107.4" cy="-98" r="2.6" style="--d:3.5999999999999996s"/><path class="core" d="M0-17Q2.6-2.6 17 0 2.6 2.6 0 17-2.6 2.6-17 0-2.6-2.6 0-17Z"/><g class="sat"><circle cx="191" r="6"/></g></svg>
+<div class="wrap">
+<div class="bar"><a class="me" href="../"><svg class="mark" viewBox="-32 -32 64 64" aria-hidden="true"><path d="M0-25V25M-21.7-12.5 21.7 12.5M-21.7 12.5 21.7-12.5M-7-18 0-12 7-18M-7 18 0 12 7 18M-19.1-2.9-10.4-6 -12.1-15.1M19.1 2.9 10.4 6 12.1 15.1M-12.1 15.1-10.4 6-19.1 2.9M12.1-15.1 10.4-6 19.1-2.9"/><circle class="sun" r="3.6"/></svg><span class="ar" lang="ar">سحر سلطان</span><span class="en" lang="en">Sahar Sultan</span></a><button type="button" id="lang" lang="en">English</button></div>
+<div class="in">
+<h1><span class="ar" lang="ar">أعمالي في تحليل البيانات و Odoo</span><span class="en" lang="en">My work in data analysis and Odoo</span></h1>
+<p class="lead"><span class="ar" lang="ar">مشروعان شخصيان مترابطان على بيانات تجريبية. الأول يحلل مبيعات معرض سيارات ويصل إلى نتيجة واضحة: العميل المحتمل الذي يُرد عليه بسرعة يشتري أكثر. والثاني يحوّل هذه النتيجة إلى موديول يعمل داخل Odoo ويقيسها كل يوم.</span><span class="en" lang="en">Two personal projects that belong together, on sample data. The first analyses the sales of a car showroom and reaches a clear finding: leads that get a fast answer buy more often. The second turns that finding into a module that runs inside Odoo and measures it every day.</span></p>
+<nav class="jump"><a href="#analysis"><span class="ar" lang="ar">تحليل مبيعات المعرض</span><span class="en" lang="en">The sales analysis</span></a><a href="#odoo"><span class="ar" lang="ar">موديول Odoo</span><span class="en" lang="en">The Odoo module</span></a></nav>
+</div>
+</div>
+</header>
+<main>
+<section class="proj wrap" id="analysis">
+<div class="head">
+<div>
+<h2><span class="ar" lang="ar">تحليل مبيعات معرض سيارات</span><span class="en" lang="en">Showroom sales analytics</span></h2>
+<p class="credit"><span class="ar" lang="ar">مشروع شخصي في تحليل البيانات، على بيانات تجريبية أولّدها بسكربت</span><span class="en" lang="en">Personal project in data analysis, on sample data I generate with a script</span></p>
+<p class="say"><span class="ar" lang="ar">تحليل كامل لمعرض سيارات بثلاثة فروع: من أين يأتي العملاء المحتملون، ما الذي يحوّل الاستفسار إلى بيع، وكم من المال ينتظر في المخزون القديم. البيانات على شكل جداول Odoo في CRM والمبيعات والمخزون، وجعلتها غير مرتبة عن قصد، كما يخرج أي تصدير من نظام حقيقي.</span><span class="en" lang="en">An end to end analysis of a car showroom with three branches: where its leads come from, what turns a lead into a sale, and how much money is waiting in old stock. The data is shaped like the Odoo tables behind CRM, Sales and Inventory, and it is untidy on purpose, the way an export from a live system is.</span></p>
+<div class="acts"><a class="btn" href="https://saahar2001.github.io/showroom-sales-analytics/" target="_blank" rel="noopener"><span class="ar" lang="ar">فتح اللوحة التفاعلية</span><span class="en" lang="en">Open the live dashboard</span></a><a class="btn line" href="https://github.com/Saahar2001/showroom-sales-analytics" target="_blank" rel="noopener"><span class="ar" lang="ar">الكود على GitHub</span><span class="en" lang="en">Code on GitHub</span></a><a class="btn line" href="https://github.com/Saahar2001/showroom-sales-analytics/raw/main/reports/Showroom_Management_Report.xlsx" target="_blank" rel="noopener"><span class="ar" lang="ar">تحميل تقرير Excel</span><span class="en" lang="en">Download the Excel report</span></a></div>
+</div>
+<figure><a class="shot" href="https://saahar2001.github.io/showroom-sales-analytics/" target="_blank" rel="noopener"><img src="../assets/work/dashboard.webp?v=1" width="1600" height="1269" alt="لوحة مبيعات المعرض: ستة مؤشرات، الإيراد الشهري، نسبة البيع حسب المصدر وحسب وقت أول تواصل" data-ar="لوحة مبيعات المعرض: ستة مؤشرات، الإيراد الشهري، نسبة البيع حسب المصدر وحسب وقت أول تواصل" data-en="The showroom sales dashboard: six key figures, revenue by month, sale rate by lead source and by time to first contact" decoding="async"></a><figcaption><span class="ar" lang="ar">اللوحة تعمل على الجوال، وتفلتر بالفرع والفترة، وكل رسم فيها متاح كجدول. الضغط على الصورة يفتحها.</span><span class="en" lang="en">The dashboard works on a phone, filters by branch and period, and offers every chart as a table. Select the picture to open it.</span></figcaption></figure>
+</div>
+
+<h3><span class="ar" lang="ar">ماذا تقول البيانات</span><span class="en" lang="en">What the data says</span></h3>
+<ul class="finds">
+<li><h4><span class="ar" lang="ar">وسائل التواصل تجلب ثلث العملاء المحتملين وقليلاً من المبيعات</span><span class="en" lang="en">Social media brings a third of the leads and few of the sales</span></h4>
+<p><span class="ar" lang="ar">من يزور المعرض مباشرة أو يأتي بتوصية ينتهي بالشراء في 48.0% و43.7% من الحالات. إنستقرام وسناب شات يجلبان معاً 35% من الحالات المغلقة، ولا يشتري منها إلا 7.8% و6.2%.</span><span class="en" lang="en">Walk in and referral leads end in a sale 48.0% and 43.7% of the time. Instagram and Snapchat together bring 35% of all closed leads and convert at 7.8% and 6.2%.</span></p>
+<figure class="chart"><figcaption><span class="ar" lang="ar">نسبة البيع حسب مصدر العميل المحتمل</span><span class="en" lang="en">Sale rate by lead source</span></figcaption><ul class="bars"><li><span class="ar" lang="ar">زيارة المعرض</span><span class="en" lang="en">Walk in</span><i style="--v:96.0"></i><b>48.0%</b></li><li><span class="ar" lang="ar">توصية</span><span class="en" lang="en">Referral</span><i style="--v:87.4"></i><b>43.7%</b></li><li><span class="ar" lang="ar">اتصال هاتفي</span><span class="en" lang="en">Phone call</span><i style="--v:43.6"></i><b>21.8%</b></li><li><span class="ar" lang="ar">الموقع الإلكتروني</span><span class="en" lang="en">Website</span><i style="--v:27.4"></i><b>13.7%</b></li><li><span class="ar" lang="ar">المعارض</span><span class="en" lang="en">Exhibition</span><i style="--v:18.8"></i><b>9.4%</b></li><li><span class="ar" lang="ar">إنستقرام</span><span class="en" lang="en">Instagram</span><i style="--v:15.6"></i><b>7.8%</b></li><li><span class="ar" lang="ar">سناب شات</span><span class="en" lang="en">Snapchat</span><i style="--v:12.4"></i><b>6.2%</b></li></ul></figure></li>
+<li><h4><span class="ar" lang="ar">من يُرد عليه خلال ساعتين يشتري أكثر، وثلث العملاء فقط يُرد عليهم بهذه السرعة</span><span class="en" lang="en">Leads answered within two hours are won more often, and only a third are answered that fast</span></h4>
+<p><span class="ar" lang="ar">باستثناء زوار المعرض، 18.6% ممن رُد عليهم خلال ساعتين اشتروا، مقابل 8.2% ممن انتظروا أكثر من ثلاثة أيام. والفرق نفسه يظهر داخل كل مصدر على حدة، فاختلاف المصادر وحده لا يفسره.</span><span class="en" lang="en">Leaving walk ins out, 18.6% of leads answered within two hours became a sale, against 8.2% of those who waited more than three days. The same gap shows inside every source, so the sources alone do not explain it.</span></p>
+<figure class="chart"><figcaption><span class="ar" lang="ar">نسبة البيع حسب وقت أول تواصل</span><span class="en" lang="en">Sale rate by time to first contact</span></figcaption><ul class="bars"><li><span class="ar" lang="ar">خلال ساعتين</span><span class="en" lang="en">Within 2 hours</span><i style="--v:93.0"></i><b>18.6%</b></li><li><span class="ar" lang="ar">من 2 إلى 24 ساعة</span><span class="en" lang="en">2 to 24 hours</span><i style="--v:80.0"></i><b>16.0%</b></li><li><span class="ar" lang="ar">من يوم إلى 3 أيام</span><span class="en" lang="en">1 to 3 days</span><i style="--v:59.0"></i><b>11.8%</b></li><li><span class="ar" lang="ar">أكثر من 3 أيام</span><span class="en" lang="en">Over 3 days</span><i style="--v:41.0"></i><b>8.2%</b></li></ul></figure>
+<p class="aside"><span class="ar" lang="ar">هذه علاقة بين رقمين وليست إثباتاً للسبب. على بيانات حقيقية أختبرها قبل بناء قرار عليها.</span><span class="en" lang="en">This is an association, not proof of cause. On real data I would test it before acting on it.</span></p></li>
+<li><h4><span class="ar" lang="ar">نصف قيمة المخزون أقدم من 90 يوماً</span><span class="en" lang="en">Half of the stock value is older than 90 days</span></h4>
+<p><span class="ar" lang="ar">34.4 مليون ريال من أصل 69.4 مليون واقفة منذ أكثر من 90 يوماً. وللانتظار ثمن: السيارة التي تباع في أول 30 يوماً متوسط خصمها 1.9% وهامش ربحها 9.4%، وبعد 90 يوماً يرتفع الخصم إلى 5.3% وينخفض الهامش إلى 6.8%.</span><span class="en" lang="en">SAR 34.4M of the SAR 69.4M in stock has stood for more than 90 days. Waiting has a price: cars sold in their first 30 days carry an average discount of 1.9% and a margin of 9.4%, cars sold after 90 days carry 5.3% and 6.8%.</span></p></li>
+<li><h4><span class="ar" lang="ar">المبيعات نمت 9.6% عن الأشهر نفسها من العام السابق</span><span class="en" lang="en">Sales grew 9.6% on the same months a year earlier</span></h4>
+<p><span class="ar" lang="ar">من يناير إلى نوفمبر 2026 بلغت المبيعات 161.4 مليون ريال، مقابل 147.3 مليون ريال في 2025. وأعلى شهرين في الفترة كلها وقعا في رمضان.</span><span class="en" lang="en">January to November 2026 closed at SAR 161.4M against SAR 147.3M in 2025. The two highest months of the period both fall in Ramadan.</span></p></li>
+</ul>
+
+<h3><span class="ar" lang="ar">كيف بنيته</span><span class="en" lang="en">How it is built</span></h3>
+<ol class="steps"><li><b><span class="ar" lang="ar">تصديرات خام غير مرتبة</span><span class="en" lang="en">Untidy raw exports</span></b><p><span class="ar" lang="ar">سكربت Python يكتب ملفات CSV فيها مشاكل حقيقية: صفوف مكررة، تواريخ بأكثر من صيغة، وأسماء مكتوبة بأكثر من طريقة.</span><span class="en" lang="en">A Python script writes CSV exports with real problems: duplicates, mixed date formats, names typed in several ways.</span></p></li><li><b><span class="ar" lang="ar">التنظيف</span><span class="en" lang="en">Cleaning</span></b><p><span class="ar" lang="ar">14 فحصاً وإصلاحاً، وكل إصلاح معدود في تقرير جودة البيانات. بعدها يطابق إجمالي كل طلب مجموع بنوده.</span><span class="en" lang="en">14 checks and fixes, each one counted in a data quality report. Afterwards every order total matches the sum of its lines.</span></p></li><li><b><span class="ar" lang="ar">الأسئلة بلغة SQL</span><span class="en" lang="en">Questions in SQL</span></b><p><span class="ar" lang="ar">12 استعلاماً، كل استعلام يجيب عن سؤال إداري واحد، باستخدام JOIN و CTE و Window Functions.</span><span class="en" lang="en">12 queries, one business question each, with joins, CTEs and window functions.</span></p></li><li><b><span class="ar" lang="ar">النتائج</span><span class="en" lang="en">Results</span></b><p><span class="ar" lang="ar">لوحة تفاعلية، وتقرير Excel للإدارة من 13 ورقة برسوم أصلية، وتوصيات واضحة.</span><span class="en" lang="en">A live dashboard, an Excel report for management with 13 sheets and native charts, and clear recommendations.</span></p></li></ol>
+<p class="tools"><span class="ar" lang="ar">الأدوات: <bdi dir="ltr">Python, pandas, SQL (SQLite), matplotlib, Excel, JavaScript</bdi></span><span class="en" lang="en">Tools: Python, pandas, SQL (SQLite), matplotlib, Excel, JavaScript</span></p>
+</section>
+
+<section class="night bridge">
+<div class="wrap">
+<div>
+<h2><span class="ar" lang="ar">من النتيجة إلى النظام</span><span class="en" lang="en">From the finding to the system</span></h2>
+<p><span class="ar" lang="ar">نظام Odoo القياسي لا يسجل متى حصل أول تواصل مع العميل المحتمل، ولا تجارب القيادة. لذلك بنيت موديولاً يسجلهما ويقيسهما، حتى تخرج الأرقام من النظام نفسه وليس من ملف جانبي.</span><span class="en" lang="en">Standard Odoo CRM records neither the first contact with a lead nor the test drives. So I built a module that records and measures both, so the numbers come from the system and not from a spreadsheet kept on the side.</span></p>
+</div>
+<dl class="pair">
+<div><dd>18.6%</dd><dt><span class="ar" lang="ar">نسبة البيع عند الرد خلال ساعتين</span><span class="en" lang="en">Sale rate when answered within two hours</span></dt></div>
+<div><dd>8.2%</dd><dt><span class="ar" lang="ar">نسبة البيع عند الرد بعد أكثر من ثلاثة أيام</span><span class="en" lang="en">Sale rate when answered after more than three days</span></dt></div>
+</dl>
+</div>
+</section>
+
+<section class="proj wrap" id="odoo">
+<div class="head">
+<div>
+<h2><span class="ar" lang="ar">موديول CRM للمعارض على Odoo 17</span><span class="en" lang="en">Showroom CRM for Odoo 17</span></h2>
+<p class="credit"><span class="ar" lang="ar">مشروع شخصي في تطوير Odoo. الشاشات من قاعدة بيانات محلية للتجربة، بياناتها تجريبية</span><span class="en" lang="en">Personal project in Odoo development. The screens show a local test database filled with sample data</span></p>
+<p class="say"><span class="ar" lang="ar">موديول يقيس كم ينتظر كل عميل محتمل حتى أول تواصل، وينبّه المستشار عند تجاوز الوقت المستهدف، ويحجز تجارب القيادة على العميل نفسه، ويعرض نسبة البيع حسب سرعة الرد.</span><span class="en" lang="en">An Odoo 17 module that measures how long every lead waits for a first contact, reminds the sales advisor when that wait passes a target, books test drives on the lead, and reports the sale rate by response time.</span></p>
+<div class="acts"><a class="btn" href="https://github.com/Saahar2001/odoo-showroom-crm" target="_blank" rel="noopener"><span class="ar" lang="ar">الكود على GitHub</span><span class="en" lang="en">Code on GitHub</span></a></div>
+</div>
+<figure><a class="shot" href="../assets/work/lead-form.webp?v=1" target="_blank" rel="noopener"><img src="../assets/work/lead-form.webp?v=1" width="1440" height="860" alt="نموذج العميل المحتمل في Odoo وفيه تبويب وقت الرد وتجارب القيادة" data-ar="نموذج العميل المحتمل في Odoo وفيه تبويب وقت الرد وتجارب القيادة" data-en="The Odoo lead form with the Response and Test Drives tab" loading="lazy" decoding="async"></a><figcaption><span class="ar" lang="ar">تبويب وقت الرد وتجارب القيادة داخل نموذج العميل المحتمل</span><span class="en" lang="en">The Response and Test Drives tab on the lead form</span></figcaption></figure>
+</div>
+
+<h3><span class="ar" lang="ar">ماذا يضيف</span><span class="en" lang="en">What it adds</span></h3>
+<ul class="adds"><li><b><span class="ar" lang="ar">وقت الرد على كل عميل محتمل</span><span class="en" lang="en">Response time on every lead</span></b><p><span class="ar" lang="ar">تاريخ أول تواصل، ووقت الرد بالساعات، وفئة الرد. مع زر لتسجيل التواصل، ونقل العميل إلى مرحلة أخرى يُحسب تواصلاً أيضاً.</span><span class="en" lang="en">First contact date, response time in hours and a response band. A Mark as Contacted button, and moving the lead to another stage also counts as a first contact.</span></p></li><li><b><span class="ar" lang="ar">تنبيه واحد لكل عميل</span><span class="en" lang="en">One alert per lead</span></b><p><span class="ar" lang="ar">إجراء مجدول يعمل كل 30 دقيقة. إذا تجاوز الانتظار الوقت المستهدف تصل المستشار مهمة واحدة دون تكرار. والوقت المستهدف يُضبط من الإعدادات، وافتراضياً ساعتان.</span><span class="en" lang="en">A scheduled action runs every 30 minutes. A lead that has waited longer than the target gets one To Do activity for its advisor, not a new one on every run. The target is a setting, two hours by default.</span></p></li><li><b><span class="ar" lang="ar">تجارب القيادة</span><span class="en" lang="en">Test drives</span></b><p><span class="ar" lang="ar">موديل جديد بقائمته الخاصة: رقم مرجعي تلقائي، موديل السيارة، المستشار، الموعد، المدة، الحالة ورأي العميل. بعروض القائمة والنموذج والتقويم والتحليل.</span><span class="en" lang="en">A new model with its own menu: reference from a sequence, vehicle model, advisor, date, duration, status and customer feedback. List, form, calendar, pivot and graph views.</span></p></li><li><b><span class="ar" lang="ar">تقرير نسبة البيع</span><span class="en" lang="en">Sale rate report</span></b><p><span class="ar" lang="ar">نسبة البيع ومتوسط وقت الرد للحالات المغلقة، حسب فئة الرد أو المصدر أو المستشار أو الفريق.</span><span class="en" lang="en">Sale rate and average response time of closed leads, by response band, source, advisor or team.</span></p></li><li><b><span class="ar" lang="ar">الصلاحيات</span><span class="en" lang="en">Access rules</span></b><p><span class="ar" lang="ar">المستشار يرى تجارب القيادة الخاصة به، ومدير المبيعات يراها كلها، والسجلات تبقى داخل شركتها.</span><span class="en" lang="en">Advisors see their own test drives, sales managers see all of them, and records stay inside their company.</span></p></li><li><b><span class="ar" lang="ar">اللغة العربية</span><span class="en" lang="en">Arabic</span></b><p><span class="ar" lang="ar">الواجهة بالإنجليزية ومعها ترجمة عربية.</span><span class="en" lang="en">English interface with an Arabic translation.</span></p></li></ul>
+
+<h3><span class="ar" lang="ar">الشاشات</span><span class="en" lang="en">Screens</span></h3>
+<div class="gal">
+<figure><a class="shot" href="../assets/work/response-pivot.webp?v=1" target="_blank" rel="noopener"><img src="../assets/work/response-pivot.webp?v=1" width="1440" height="860" alt="تقرير تحليل وقت الرد في Odoo" data-ar="تقرير تحليل وقت الرد في Odoo" data-en="The response time analysis report in Odoo" loading="lazy" decoding="async"></a><figcaption><span class="ar" lang="ar">نسبة البيع ومتوسط وقت الرد حسب فئة الرد</span><span class="en" lang="en">Sale rate and average response time by response band</span></figcaption></figure>
+<figure><a class="shot" href="../assets/work/test-drives-calendar.webp?v=1" target="_blank" rel="noopener"><img src="../assets/work/test-drives-calendar.webp?v=1" width="1440" height="860" alt="تقويم تجارب القيادة في Odoo" data-ar="تقويم تجارب القيادة في Odoo" data-en="The test drives calendar in Odoo" loading="lazy" decoding="async"></a><figcaption><span class="ar" lang="ar">تجارب القيادة على التقويم</span><span class="en" lang="en">Test drives on the calendar</span></figcaption></figure>
+<figure><a class="shot" href="../assets/work/test-drives-list.webp?v=1" target="_blank" rel="noopener"><img src="../assets/work/test-drives-list.webp?v=1" width="1440" height="860" alt="قائمة تجارب القيادة في Odoo" data-ar="قائمة تجارب القيادة في Odoo" data-en="The test drives list in Odoo" loading="lazy" decoding="async"></a><figcaption><span class="ar" lang="ar">قائمة تجارب القيادة</span><span class="en" lang="en">The test drives list</span></figcaption></figure>
+<figure><a class="shot" href="../assets/work/lead-form-ar.webp?v=1" target="_blank" rel="noopener"><img src="../assets/work/lead-form-ar.webp?v=1" width="1440" height="860" alt="نموذج العميل المحتمل بالواجهة العربية" data-ar="نموذج العميل المحتمل بالواجهة العربية" data-en="The lead form in the Arabic interface" loading="lazy" decoding="async"></a><figcaption><span class="ar" lang="ar">النموذج نفسه بالواجهة العربية</span><span class="en" lang="en">The same form in the Arabic interface</span></figcaption></figure>
+</div>
+
+<h3><span class="ar" lang="ar">كيف بنيته</span><span class="en" lang="en">How it is built</span></h3>
+<ul class="adds"><li><b><span class="ar" lang="ar">15 اختباراً آلياً</span><span class="en" lang="en">15 automated tests</span></b><p><span class="ar" lang="ar">تغطي وقت الرد والفئات وقواعد أول تواصل والتنبيه وتجارب القيادة. آخر تشغيل على Odoo 17: نجحت كلها.</span><span class="en" lang="en">They cover the response time and bands, the first contact rules, the alert and the test drive rules. Last run on Odoo 17: all passed.</span></p></li><li><b><span class="ar" lang="ar">حقول محسوبة ومخزنة</span><span class="en" lang="en">Stored computed fields</span></b><p><span class="ar" lang="ar">وقت الرد وفئته محسوبان ومخزنان، فيمكن تجميعهما وفلترتهما في التقارير دون إبطاء قائمة العملاء.</span><span class="en" lang="en">Response time and band are computed and stored, so they can be grouped and filtered in reports without slowing the lead list.</span></p></li><li><b><span class="ar" lang="ar">أول تواصل لا يتغير</span><span class="en" lang="en">The first contact is kept</span></b><p><span class="ar" lang="ar">تسجيل التواصل مرة ثانية لا يحرك التاريخ الأول، فلا يمكن تحسين وقت الرد بعد وقوعه.</span><span class="en" lang="en">Marking a lead as contacted twice does not move the first date, so the response time cannot be improved after the fact.</span></p></li><li><b><span class="ar" lang="ar">قراءة البيانات من خارج Odoo</span><span class="en" lang="en">Reading the data from outside Odoo</span></b><p><span class="ar" lang="ar">أداة Python تقرأ الحالات المغلقة عبر الـ API الخارجي (XML-RPC) بصلاحية قراءة فقط، وتكتب ملف Excel، وتتحقق أن عدد الصفوف يساوي العدد في Odoo.</span><span class="en" lang="en">A Python tool reads closed leads through the external API (XML-RPC), read only, writes an Excel file and checks that the number of rows equals the number Odoo counts.</span></p></li></ul>
+<p class="tools"><span class="ar" lang="ar">الأدوات: <bdi dir="ltr">Odoo 17, Python, PostgreSQL, XML, Docker</bdi></span><span class="en" lang="en">Tools: Odoo 17, Python, PostgreSQL, XML, Docker</span></p>
+</section>
+</main>
+
+<section class="dawn" id="contact">
+<div class="wrap">
+<h2><span class="ar" lang="ar">عني</span><span class="en" lang="en">About me</span></h2>
+<p class="say"><span class="ar" lang="ar">سحر سلطان، أخصائية تحول رقمي في المدينة المنورة. في عملي أتعامل مع بيانات Odoo: أفهم موديلاته، وأستخرج البيانات عبر الـ API، وأحولها إلى تقارير.</span><span class="en" lang="en">Sahar Sultan, digital transformation specialist in Madinah. In my job I work with Odoo data: mapping its models, extracting data through the API and turning it into reports.</span></p>
+<div class="acts"><a class="btn" href="../"><span class="ar" lang="ar">البورتفوليو الكامل</span><span class="en" lang="en">Full portfolio</span></a><a class="btn line" href="../Sahar_Sultan_CV.pdf" download><span class="ar" lang="ar">السيرة الذاتية</span><span class="en" lang="en">CV</span></a><a class="btn line" href="https://www.linkedin.com/in/sahar-sultan-/" target="_blank" rel="noopener"><span class="ar" lang="ar">LinkedIn</span><span class="en" lang="en">LinkedIn</span></a><a class="btn line" href="https://github.com/Saahar2001" target="_blank" rel="noopener"><span class="ar" lang="ar">GitHub</span><span class="en" lang="en">GitHub</span></a><a class="btn line" href="https://wa.me/966557915079" target="_blank" rel="noopener"><span class="ar" lang="ar">واتساب</span><span class="en" lang="en">WhatsApp</span></a><a class="btn line" href="mailto:saharismail2001@gmail.com"><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></a></div>
+<p class="note"><span class="ar" lang="ar">المشروعان شخصيان، وبياناتهما تجريبية مولّدة بسكربت ولا تصف شركة حقيقية.</span><span class="en" lang="en">Both are personal projects. Their data is sample data generated by a script and does not describe a real company.</span></p>
+<footer><svg class="mark" viewBox="-32 -32 64 64" aria-hidden="true"><path d="M0-25V25M-21.7-12.5 21.7 12.5M-21.7 12.5 21.7-12.5M-7-18 0-12 7-18M-7 18 0 12 7 18M-19.1-2.9-10.4-6 -12.1-15.1M19.1 2.9 10.4 6 12.1 15.1M-12.1 15.1-10.4 6-19.1 2.9M12.1-15.1 10.4-6 19.1-2.9"/><circle class="sun" r="3.6"/></svg><span class="ar" lang="ar">سحر سلطان</span><span class="en" lang="en">Sahar Sultan</span><span class="ar" lang="ar">أخصائية تحول رقمي</span><span class="en" lang="en">Digital Transformation Specialist</span><span>© 2026</span></footer>
+</div>
+</section>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('lang'), meta = {"ar":"سحر سلطان، أعمال تحليل البيانات و Odoo","en":"Sahar Sultan, data analysis and Odoo work"};
+  const set = l => { root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = meta[l]; btn.textContent = l === 'ar' ? 'English' : 'العربية'; btn.lang = l === 'ar' ? 'en' : 'ar';
+    document.querySelectorAll('img[data-en]').forEach(i => { i.alt = i.dataset[l]; }); try { localStorage.setItem('workLang', l); } catch {} };
+  const asked = new URLSearchParams(location.search).get('lang'); let saved = null; try { saved = localStorage.getItem('workLang'); } catch {}
+  const first = ['ar', 'en'].includes(asked) ? asked : ['ar', 'en'].includes(saved) ? saved : 'ar'; if (first !== 'ar') set(first);
+  btn.addEventListener('click', () => set(root.lang === 'ar' ? 'en' : 'ar'));
+})();
+</script>
+</body>
+</html>
