@@ -76,7 +76,7 @@ export const TEXT = {
   "langName": "العربية",
   "skip": "Skip to the projects",
   "heroLead": "I’m Sahar Sultan. I build and run digital systems: ERP and business data, AI models, web and mobile products, and IoT.",
-  "heroName": "Sahar is Arabic for the last hour of night. Scroll to reach the morning.",
+  "heroName": "Sahar is Arabic for the last hour of night, just before dawn.",
   "seeWork": "See all projects",
   "raqT": "Raqeeb",
   "raqS": "It notices a fall and calls for help.",
@@ -169,8 +169,24 @@ export const TEXT = {
   "m6": "AI and web training, Taibah Summer Program",
   "m7": "Thank-you certificate from Hash Club",
   "m8": "Volunteering with the Saudi Red Crescent",
-  "conT": "Good morning. Let’s work together.",
-  "email": "Email"
+  "conT": "Let’s work together.",
+  "email": "Email",
+  "im": "I’m",
+  "first": "Sahar",
+  "last": "Sultan",
+  "role": "Digital Transformation Specialist",
+  "heroA": "I build and run the digital systems a business depends on.",
+  "heroB": "ERP and business data, AI models, web and mobile products, and IoT.",
+  "scroll": "Scroll down",
+  "cta": "Let’s work together",
+  "navCv": "CV",
+  "selT": "Selected work",
+  "f1": "ERP and Odoo",
+  "f2": "Business data",
+  "f3": "AI models",
+  "f4": "Web and mobile",
+  "f5": "IoT devices",
+  "f6": "Training"
  },
  "ar": {
   "menu": "القائمة",
@@ -249,7 +265,7 @@ export const TEXT = {
   "langName": "English",
   "skip": "انتقل إلى المشاريع",
   "heroLead": "أنا سحر سلطان. أبني الأنظمة الرقمية وأشغّلها: أنظمة ERP وبيانات الأعمال، ونماذج الذكاء الاصطناعي، وتطبيقات الويب والجوال، وإنترنت الأشياء.",
-  "heroName": "السَّحَر آخر الليل قبيل الفجر. مرّر الصفحة لتصل إلى الصباح.",
+  "heroName": "السَّحَر آخر الليل قبيل الفجر.",
   "seeWork": "كل المشاريع",
   "raqT": "رقيب",
   "raqS": "يلاحظ السقوط ويطلب المساعدة.",
@@ -342,14 +358,25 @@ export const TEXT = {
   "m6": "تدريب الذكاء الاصطناعي والويب، برنامج صيف طيبة",
   "m7": "شهادة شكر من نادي هاش",
   "m8": "التطوع مع الهلال الأحمر السعودي",
-  "conT": "صباح الخير. لنعمل معًا.",
-  "email": "البريد"
+  "conT": "لنعمل معًا.",
+  "email": "البريد",
+  "im": "أنا",
+  "first": "سحر",
+  "last": "سلطان",
+  "role": "أخصائية تحول رقمي",
+  "heroA": "أبني الأنظمة الرقمية التي يعتمد عليها العمل وأشغّلها.",
+  "heroB": "أنظمة ERP وبيانات الأعمال، ونماذج الذكاء الاصطناعي، وتطبيقات الويب والجوال، وإنترنت الأشياء.",
+  "scroll": "مرّر للأسفل",
+  "cta": "لنعمل معًا",
+  "navCv": "السيرة الذاتية",
+  "selT": "مشاريع مختارة",
+  "f1": "Odoo وأنظمة ERP",
+  "f2": "بيانات الأعمال",
+  "f3": "نماذج الذكاء الاصطناعي",
+  "f4": "الويب والجوال",
+  "f5": "إنترنت الأشياء",
+  "f6": "التدريب"
  }
 };
 export const CERTS = {"en": {"top": [["Samsung", "Samsung Innovation Campus, AI course", "With Misk, 2026"], ["Microsoft", "AI for Smart Cities", "With ThinkSmart, 2025"], ["Google Developer Groups", "Journey to AI World, project graded Outstanding", "PMU, 2025"], ["Huawei", "HCIA-AI and HCIA-Security courses, V3.0", "2023"], ["McKinsey.org", "Forward Program", "2025"], ["EY & Microsoft", "AI Skills Passport", "2024"], ["Saudi Space Agency", "Introduction to Space Data Science", "Space Academy, 2026"], ["King Saud University & Zid", "Machine Learning in E-commerce", "10 hours, 2026"]], "more": [["AI and data", [["AI Challenge Serving Islamic Content, with Amanah", "Bathel, participant", "2026"], ["SQL database applications with Python", "Tuwaiq Academy", "2026"], ["Data Analysis, three-month program", "Newtech", "2024"], ["AI Tools in Education", "King Khalid University, 10 hours", "2025"], ["AI Bootcamp", "Hekaya & SBTL", "2025"]]], ["Research and business", [["Research Bootcamp", "LearTechX", "2026"], ["Researching with AI", "ES Learning & University of Lincoln, attendance", "2026"], ["Startup School Masterclasses", "Misk Entrepreneurship, attendance", "2025"], ["IS Scientific Research Week", "Taibah University, attendance", "2025"]]], ["Development and cloud", [["AWS Cloud Fundamentals", "Barmajoon & Thoun", "2025"], ["Azure Serverless Functions", "Coursera project", "2025"], ["REST API with Node.js on Azure", "Coursera project", "2025"], ["API Testing with Karate", "Coursera project", "2025"], ["Flutter", "Newtech", "2026"], ["GitFolio Workshop", "Saudi Digital Academy & Newtech", "2026"], ["UI/UX Bootcamp", "Newtech", "2025"], ["Dart Bootcamp", "IEEE, Taibah University", "2024"]]], ["Smart systems and security", [["NexAIoT Bootcamp", "Taibah Valley & Cumulocity", "2025"], ["Robotics Camp", "Mashorah, 36 hours", "2025"], ["FTC Cyber Level-UP", "King Saud University, attendance", "2024"]]]]}, "ar": {"top": [["سامسونج", "دورة الذكاء الاصطناعي، Samsung Innovation Campus", "بالتعاون مع مسك، 2026"], ["مايكروسوفت", "الذكاء الاصطناعي للمدن الذكية", "مع ThinkSmart، 2025"], ["مجموعات مطوري Google", "رحلة إلى عالم الذكاء الاصطناعي، مشروع بتقدير متميز", "جامعة الأمير محمد بن فهد، 2025"], ["هواوي", "دورتا HCIA-AI وHCIA-Security، الإصدار V3.0", "2023"], ["McKinsey.org", "برنامج Forward", "2025"], ["EY ومايكروسوفت", "AI Skills Passport", "2024"], ["وكالة الفضاء السعودية", "مقدمة في علم بيانات الفضاء", "أكاديمية الفضاء، 2026"], ["جامعة الملك سعود وزد", "تطبيقات تعلم الآلة في التجارة الإلكترونية", "10 ساعات، 2026"]], "more": [["الذكاء الاصطناعي والبيانات", [["تحدي الذكاء الاصطناعي في خدمة المحتوى الإسلامي، بمشروع أمانة", "باذل، مشاركة", "2026"], ["تطبيقات قواعد بيانات SQL باستخدام Python", "أكاديمية طويق", "2026"], ["تحليل البيانات، برنامج ثلاثة أشهر", "نيوتك", "2024"], ["أدوات الذكاء الاصطناعي في التعليم", "جامعة الملك خالد، 10 ساعات", "2025"], ["معسكر الذكاء الاصطناعي", "حكاية وSBTL", "2025"]]], ["البحث والأعمال", [["المعسكر البحثي", "LearTechX", "2026"], ["البحث باستخدام الذكاء الاصطناعي", "ES Learning وجامعة لينكولن، حضور", "2026"], ["لقاءات مدرسة الشركات الناشئة", "مسك لريادة الأعمال، حضور", "2025"], ["أسبوع البحث العلمي لنظم المعلومات", "جامعة طيبة، حضور", "2025"]]], ["التطوير والسحابة", [["أساسيات خدمات AWS السحابية", "جمعية برمجون وثون", "2025"], ["Azure Serverless Functions", "مشروع Coursera", "2025"], ["بناء REST API باستخدام Node.js على Azure", "مشروع Coursera", "2025"], ["اختبار API باستخدام Karate", "مشروع Coursera", "2025"], ["تطوير التطبيقات باستخدام Flutter", "نيوتك", "2026"], ["ورشة GitFolio", "الأكاديمية السعودية الرقمية ونيوتك", "2026"], ["معسكر UI/UX", "نيوتك", "2025"], ["معسكر لغة Dart", "نادي IEEE بجامعة طيبة", "2024"]]], ["الأنظمة الذكية والأمن", [["معسكر NexAIoT", "وادي طيبة وCumulocity", "2025"], ["معسكر المهندس الآلي", "جمعية مشورة، 36 ساعة", "2025"], ["FTC Cyber Level-UP", "جامعة الملك سعود، حضور", "2024"]]]]}};
 
-// The words that run along the ridges of the print, from the outer ridge inwards.
-export const RIDGES = {
- "en": [["Odoo", "ERP", "Requirements", "Workflows", "KPIs"], ["Python", "Machine learning", "Claude API", "OpenAI API"], ["Power BI", "SQL", "Excel", "Reports"], ["React", "Next.js", "TypeScript", "Flutter"], ["Raspberry Pi", "Arduino", "EEG", "OpenBCI"], ["NestJS", "FastAPI", "PostgreSQL", "Docker"], ["Servers", "Networks", "Support"], ["Research", "Teaching"]],
- "ar": [["Odoo", "أنظمة ERP", "جمع المتطلبات", "سير العمل", "المؤشرات"], ["Python", "تعلم الآلة", "Claude API", "OpenAI API"], ["Power BI", "SQL", "Excel", "التقارير"], ["React", "Next.js", "TypeScript", "Flutter"], ["Raspberry Pi", "Arduino", "EEG", "OpenBCI"], ["NestJS", "FastAPI", "PostgreSQL", "Docker"], ["الخوادم", "الشبكات", "الدعم"], ["البحث", "التدريب"]]
-};
