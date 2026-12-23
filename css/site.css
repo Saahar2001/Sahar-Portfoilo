@@ -41,8 +41,8 @@ main{overflow-x:clip}
 [dir=rtl] .scene{transform:scaleX(-1)}
 .land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(rgba(247,251,255,0),var(--snow));z-index:-1}
-.hero .planet{position:absolute;width:clamp(190px,27vw,400px);inset:clamp(60px,11vh,120px) clamp(6px,5vw,90px) auto auto;translate:0 calc(var(--p,0)*-36px)}
-.rocket{position:absolute;width:clamp(60px,8.4vw,120px);height:auto;right:clamp(180px,35vw,520px);top:clamp(130px,31vh,300px);rotate:42deg;translate:calc(var(--p,0)*170px) calc(var(--p,0)*-190px)}
+.hero .planet{position:absolute;width:clamp(190px,27vw,400px);inset:clamp(60px,11vh,120px) clamp(6px,5vw,90px) auto auto}
+.rocket{position:absolute;width:clamp(60px,8.4vw,120px);height:auto;right:clamp(180px,35vw,520px);top:clamp(130px,31vh,300px);rotate:42deg}
 .intro{max-width:620px;padding-block:clamp(84px,15vh,130px) clamp(70px,15vh,140px)}
 .role{font:500 15px/1.4 Jost,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--deep)}
 [lang=ar] .role{font:600 18px/1.5 var(--f);letter-spacing:0}
@@ -206,20 +206,14 @@ dialog::backdrop{background:rgba(6,22,52,.86)}
 #close{position:fixed;inset:14px 14px auto auto;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:26px;line-height:1;transition:color .2s}
 #close:hover{color:var(--blue)}
 
-/* Motion: the opening plays once, and each part arrives once as it comes into view */
-.rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.7,.2,1),scale .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
-.pj .vis.rv{translate:46px 0;scale:.95}
-.pj:nth-of-type(even) .vis.rv,[dir=rtl] .pj:nth-of-type(odd) .vis.rv{translate:-46px 0}
-[dir=rtl] .pj:nth-of-type(even) .vis.rv{translate:46px 0}
-.rv.seen,.pj .vis.rv.seen{opacity:1;translate:none;scale:1}
-.intro>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
-.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}.intro>:nth-child(5){animation-delay:.48s}.intro>:nth-child(6){animation-delay:.6s}
-.rocket{animation:launch 1.7s cubic-bezier(.2,.7,.2,1) .3s backwards}
-.hero .planet{animation:show 1.4s ease .15s backwards}
-@keyframes rise{from{opacity:0;translate:0 18px}}
-@keyframes show{from{opacity:0}}
-@keyframes launch{from{translate:-130px 150px;opacity:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* Her pointer: a snowflake, and a ringed one over anything that can be pressed. Only with a real mouse. */
+@media (hover:hover) and (pointer:fine){
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='-13 -13 26 26' fill='none' stroke-linecap='round'%3E%3Cpath stroke='%23fff' stroke-width='4.4' d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5'/%3E%3Cpath stroke='%230b2856' stroke-width='1.8' d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5'/%3E%3C/svg%3E") 13 13,auto}
+a,button,.all summary{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='-15 -15 30 30' fill='none' stroke-linecap='round'%3E%3Ccircle r='12.4' stroke='%23fff' stroke-width='3.6'/%3E%3Ccircle r='12.4' stroke='%230b2856' stroke-width='1.5'/%3E%3Cpath stroke='%23fff' stroke-width='4' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath stroke='%230b2856' stroke-width='1.7' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3C/svg%3E") 15 15,pointer}
+}
+
+/* The page stays still: nothing slides in and nothing moves with the scroll. Colour changes on hover are the only transitions. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media(max-width:900px){
   #menu{display:block;border:1.5px solid currentColor;border-radius:999px;padding:5px 14px}
@@ -231,7 +225,6 @@ dialog::backdrop{background:rgba(6,22,52,.86)}
   .pj,.pj:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
   .pj .vis{order:-1}
   .pj:nth-of-type(even) .words{order:0}
-  [dir] .pj:nth-of-type(n) .vis.rv{translate:0 26px}
   .work,.work.big{max-width:none;flex-basis:100%}
   .about,.end-grid{grid-template-columns:minmax(0,1fr)}
 }

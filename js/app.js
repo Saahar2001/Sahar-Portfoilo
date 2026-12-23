@@ -1,8 +1,7 @@
-import { TEXT, CERTS } from './content.js?v=11';
+import { TEXT, CERTS } from './content.js?v=12';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const root = document.documentElement;
 let lang = 'en';
 
 /* Language */
@@ -11,6 +10,7 @@ function setLang(next) {
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = T.title;
   $$('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; }); $$('[data-ph]').forEach(e => { e.placeholder = T[e.dataset.ph]; }); $$('[data-alt]').forEach(e => { e.alt = T[e.dataset.alt]; });
   $('#lang').lang = lang === 'ar' ? 'en' : 'ar'; $('#close').ariaLabel = T.close;
+  $$('a[href^="data-odoo/"]').forEach(a => { a.href = 'data-odoo/?lang=' + lang; });
   $('#topCerts').innerHTML = CERTS[lang].top.map(([who, n, by]) => `<li><b>${who}</b><p>${n}</p><span>${by}</span></li>`).join('');
   $('#certs').innerHTML = CERTS[lang].more.map(([g, list]) => `<div><h3>${g}</h3><ul>${list.map(([n, by, year]) => `<li>${n}<span>${by}, ${year}</span></li>`).join('')}</ul></div>`).join('');
   if (y > .01) scrollTo({ top: y * (root.scrollHeight - innerHeight), behavior: 'instant' });
@@ -18,9 +18,8 @@ function setLang(next) {
 }
 $('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
 
-/* The top bar turns solid after the opening, and the rocket climbs a little as the page starts to move */
-const hero = $('.hero');
-function update() { const y = scrollY; root.classList.toggle('lit', y > 30); if (!calm && y < hero.offsetHeight) hero.style.setProperty('--p', clamp(y / hero.offsetHeight).toFixed(4)); }
+/* The top bar turns solid once the page leaves the opening. Nothing else moves. */
+function update() { root.classList.toggle('lit', scrollY > 30); }
 let asked = false; addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; update(); }); } }, { passive: true });
 
 /* Menu */
@@ -28,13 +27,6 @@ const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); m
 menu.addEventListener('click', () => openMenu(!root.classList.contains('menu')));
 addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
 $('#nav').addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
-
-/* Each part arrives once, as it comes into view */
-if (!calm) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.jrow,.thumbs,.grid,.skills').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i % 4)));
-  $$('.head,.jrow figure,.pj .words,.pj .vis,.work,.about>*,.jobs li,.skills div,.card').forEach(e => { e.classList.add('rv'); io.observe(e); });
-}
 
 /* A full picture, with its caption */
 const view = $('#view'), body = $('#body');
