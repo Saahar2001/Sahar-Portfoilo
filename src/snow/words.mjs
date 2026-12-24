@@ -1,0 +1,51 @@
+// The new sentences of this page. Everything else comes unchanged from the portfolio's own js/content.js.
+export const NEW = {
+  ar: {
+    q: 'لماذا لا تتشابه حبتا ثلج؟', goIn: 'انزل لتعرف',
+    a1: 'لأن شكل كل واحدة يكتبه الطريق الذي قطعته.', a2: 'وهذا ما صنعه طريقي.',
+    rq1: 'مزاجه ومهامه وموقعه في شاشة واحدة', rq2: 'سقط؟ يصل التنبيه إلى من يرعاه', rq3: 'وكل سقوط يُحفظ بوقته وموقعه',
+    shAsk: 'خمسة أسئلة يسألها مدير معرض السيارات:', sh1: 'كيف تتحرك المبيعات؟', sh2: 'أي مصادر العملاء تجلب مشترين فعلًا؟', sh3: 'هل سرعة الرد تغيّر النتيجة؟', sh4: 'كم يكلّف المخزون القديم؟', sh5: 'هل تُسلَّم السيارات في موعدها؟',
+    shMade: 'تحليل ببايثون وSQL على بيانات تجريبية أنشأتها على شكل جداول Odoo، مع تقرير Excel ولوحة تفاعلية.',
+    od1: 'كم انتظر العميل حتى أول تواصل؟', od2: 'تجارب القيادة محجوزة على العميل نفسه', od3: 'نسبة البيع مربوطة بسرعة الرد', od4: 'والواجهة بالعربية أيضًا',
+    odMade: 'موديول لنظام Odoo 17، يذكّر مستشار المبيعات عند تجاوز الوقت المستهدف. فيه 15 اختبارًا آليًا وصلاحيات وصول وترجمة عربية.',
+    wf1: 'تجميع رحلة الخدمة', wf2: 'إنشاء الزوار الافتراضيين', wf3: 'اختبار رقمي فعلي', wf4: 'محاكاة ميدانية واختبار ضغط', wf5: 'كشف النقاط العمياء ثم إعادة الاختبار',
+    tb1: 'تقييم أولي للأعراض', tb2: 'اسأل الذكاء الاصطناعي', tb3: 'استراتيجيات التعامل', tb4: 'متابعة الطفل',
+    allT: 'كل المشاريع', bigger: 'تكبير الصورة: ', nextStop: 'التالي', prevStop: 'السابق',
+    armsT: 'لبلورة الثلج ستة أذرع، ولعملي ستة مجالات.', usedIn: 'في',
+    d1: 'البيانات', d2: 'الذكاء الاصطناعي', d3: 'ERP وأنظمة الأعمال', d4: 'الويب والجوال', d5: 'الخوادم والشبكات', d6: 'الأجهزة الذكية',
+    xMl: 'تعلم الآلة', xClaude: 'واجهات Claude', xOpenai: 'واجهات OpenAI', xErp: 'تطوير ERP', xOdoo: 'بيانات Odoo', xReq: 'جمع المتطلبات', xFlow: 'سير العمل', xKpi: 'المؤشرات', xRep: 'التقارير', xServ: 'الخوادم', xNet: 'الشبكات', xMail: 'البريد', xSupport: 'دعم المستخدمين',
+    pathQ: 'كيف أخذت هذا الشكل؟', pathA: 'تبدأ حبة الثلج من ذرة غبار في أعلى السحاب، وتكبر في كل طبقة تمر بها. وهذه طبقات طريقي.',
+    ch1: '2025', ch2: 'صيف 2026', ch3: 'خريف 2026 وحتى الآن',
+    pTak: 'نادي تكافل الاجتماعي', pOdoo: 'موديول CRM على Odoo',
+    land: 'من يدي إلى يدك.', again: 'من البداية', wa: 'واتساب',
+  },
+  en: {
+    q: 'Why are no two snowflakes alike?', goIn: 'Scroll to find out',
+    a1: 'Because the road each one travelled writes its shape.', a2: 'This is what my road has made.',
+    rq1: 'Mood, tasks and location on one screen', rq2: 'A fall? The caregiver gets the alert', rq3: 'And every fall is kept with its time and place',
+    shAsk: 'Five questions a showroom manager asks:', sh1: 'How are sales moving?', sh2: 'Which lead sources bring buyers?', sh3: 'Does a faster answer change the result?', sh4: 'What does old stock cost?', sh5: 'Are cars delivered on time?',
+    shMade: 'Python and SQL on sample data that I generate in the shape of Odoo tables, with an Excel report and an interactive dashboard.',
+    od1: 'How long did the lead wait for a first contact?', od2: 'Test drives booked on the lead itself', od3: 'Sale rate tied to the speed of the answer', od4: 'And the screens in Arabic too',
+    odMade: 'An Odoo 17 module that reminds the advisor when the target time passes. It has 15 automated tests, access rules and an Arabic translation.',
+    wf1: 'Gather the service journey', wf2: 'Create the virtual visitors', wf3: 'Run a real digital test', wf4: 'Simulate the site under load', wf5: 'Find the blind spots, then test again',
+    tb1: 'A first look at the symptoms', tb2: 'Ask the AI', tb3: 'Ways to respond', tb4: 'Follow the child’s progress',
+    allT: 'All projects', bigger: 'Open the picture: ', nextStop: 'Next', prevStop: 'Previous',
+    armsT: 'A snow crystal has six arms. My work has six fields.', usedIn: 'in',
+    d1: 'Data', d2: 'Artificial intelligence', d3: 'ERP and business systems', d4: 'Web and mobile', d5: 'Servers and networks', d6: 'Smart devices',
+    xMl: 'Machine learning', xClaude: 'Claude API', xOpenai: 'OpenAI API', xErp: 'ERP development', xOdoo: 'Odoo data', xReq: 'Requirements', xFlow: 'Workflows', xKpi: 'KPIs', xRep: 'Reports', xServ: 'Servers', xNet: 'Networks', xMail: 'Email', xSupport: 'User support',
+    pathQ: 'How did it take this shape?', pathA: 'A snowflake starts as a speck of dust high in the clouds, and grows in every layer it falls through. These are the layers of my road.',
+    ch1: '2025', ch2: 'Summer 2026', ch3: 'Autumn 2026 to now',
+    pTak: 'Takaful Social Club', pOdoo: 'the Odoo CRM module',
+    land: 'From my hand to yours.', again: 'Back to the start', wa: 'WhatsApp',
+  },
+};
+
+// Six arms. Each technology with the place it was used, only where her own pages or CV say so.
+export const ARMS = [
+  ['d1', [['Power BI', 'salT'], ['Python', 'showT'], ['SQL', 'showT'], ['Excel', 'showT'], ['PostgreSQL', 'ibtikarO']]],
+  ['d2', [['@xMl', 'amaT'], ['@xClaude', ''], ['@xOpenai', ''], ['Whisper', 'basiratkO']]],
+  ['d3', [['@xErp', 'factoryO'], ['@xOdoo', 'factoryO'], ['@xReq', ''], ['@xFlow', 'ibtikarO'], ['@xKpi', ''], ['@xRep', '']]],
+  ['d4', [['React', 'harakaO'], ['Next.js', 'ibtikarO'], ['TypeScript', 'ibtikarO'], ['Flutter', 'raqT'], ['NestJS', 'ibtikarO'], ['FastAPI', 'raqT'], ['Docker', 'pOdoo']]],
+  ['d5', [['@xServ', 'factoryO'], ['@xNet', 'factoryO'], ['@xMail', 'factoryO'], ['@xSupport', '']]],
+  ['d6', [['Raspberry Pi', ''], ['Arduino', 'pTak'], ['EEG', 'raqT'], ['OpenBCI', '']]],
+];

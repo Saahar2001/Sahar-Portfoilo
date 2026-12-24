@@ -1,6 +1,6 @@
 // What both pages share: the version that refreshes the stylesheet and scripts, the spark, her mark, the rocket,
 // and the pieces the motion needs (the opening veil, the snow ridge, the line that follows the scroll).
-// Used by src/build.mjs (the portfolio) and src/build-work.mjs (the projects page).
+// Used by src/build-work.mjs (the projects page).
 export const V = 13;
 const SPK = 'M0-10C1.1-3.2 3.2-1.1 10 0 3.2 1.1 1.1 3.2 0 10-1.1 3.2-3.2 1.1-10 0-3.2-1.1-1.1-3.2 0-10Z';
 export const spark = (c = 'spk') => `<svg class="${c}" viewBox="-10 -10 20 20" aria-hidden="true"><path d="${SPK}"/></svg>`;
