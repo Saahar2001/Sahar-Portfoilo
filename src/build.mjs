@@ -1,7 +1,7 @@
 // Writes index.html from js/content.js. Run: node src/build.mjs
 import { writeFileSync } from 'node:fs';
 import { TEXT } from '../js/content.js';
-import { V, spark, mark, rocket } from './parts.mjs';
+import { V, spark, mark, rocket, ridge, veil, prog, early, libs } from './parts.mjs';
 const T = TEXT.en;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const t = (tag, k, c = '') => `<${tag}${c ? ` class="${c}"` : ''} data-t="${k}">${esc(T[k])}</${tag}>`;
@@ -66,18 +66,21 @@ writeFileSync(new URL('../index.html', import.meta.url), `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&text=S&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="assets/scene/day.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css?v=${V}">
+${early}
 </head>
 <body>
+${veil}${prog}
 <a class="skip" href="#projects" data-t="skip">${T.skip}</a>
 <header class="top"><a class="me" href="#home">${mark}${t('span', 'name')}</a>
 <nav id="nav"><a href="#awards" data-t="navAwards">${T.navAwards}</a><a href="#projects" data-t="navWork">${T.navWork}</a><a href="#experience" data-t="navExp">${T.navExp}</a><a href="#certificates" data-t="navCerts">${T.navCerts}</a><a href="Sahar_Sultan_CV.pdf" download data-t="navCv">${T.navCv}</a><a class="cta" href="#contact" data-t="navContact">${T.navContact}</a></nav>
 <div class="tools"><button type="button" id="lang" lang="ar" data-t="langName">${T.langName}</button><button type="button" id="menu" aria-expanded="false" aria-controls="nav" data-t="menu">${T.menu}</button></div></header>
 <main>
 <section class="hero" id="home">
-<div class="scene" aria-hidden="true"><img class="land" src="assets/scene/day.webp" alt="" width="2560" height="1333" fetchpriority="high"><img class="planet" src="assets/scene/planet.webp" alt="" width="900" height="539">${rocket}</div>
+<div class="scene" aria-hidden="true"><img class="land" src="assets/scene/day.webp" alt="" width="2560" height="1333" fetchpriority="high"><img class="planet" src="assets/scene/planet.webp" alt="" width="900" height="539">${rocket()}</div>
 <div class="wrap"><div class="intro">${t('p', 'role', 'role')}<h1 data-t="name">${T.name}</h1><div class="rule"><i></i>${spark()}<i></i></div>${t('p', 'heroA', 'say')}${t('p', 'heroB', 'sub')}
 <div class="acts"><a class="btn" href="#projects" data-t="selT">${T.selT}</a><a class="btn ghost" href="Sahar_Sultan_CV.pdf" download data-t="downloadCv">${T.downloadCv}</a></div></div></div>
 </section>
+<div class="sheet">${ridge}
 <section class="wrap awards" id="awards"><div class="head">${t('h2', 'awT')}${t('p', 'awLead', 'lead')}</div>
 ${awards.map(row => `<div class="jrow">${row.map(([f, k, w, h, a, b]) => fig(f, k, w, h, t('b', a) + t('span', b))).join('')}</div>`).join('\n')}</section>
 <section class="feat" id="projects"><div class="wrap"><div class="head">${t('h2', 'selT')}</div>
@@ -92,13 +95,15 @@ ${feat.map(([id, name, claim, label, desc, main, extra, n, tg, link], i) => `<ar
 ${wall.map(row => `<div class="jrow">${row.map(([f, k, w, h]) => fig(f, k, w, h, t('span', k))).join('')}</div>`).join('\n')}</section>
 <section class="wrap" id="skills"><div class="head">${t('h2', 'skillT')}</div><dl class="skills">${[['sk1', 'sk1b'], ['sk2', 'sk2b'], ['sk3', 'sk3b'], ['sk4', 'sk4b'], ['langsV', 'langsL']].map(([a, b]) => `<div>${t('dt', a)}${t('dd', b)}</div>`).join('')}</dl></section>
 <section class="wrap" id="certificates"><div class="head">${t('h2', 'certT')}${t('p', 'certBody', 'lead')}</div><ul class="top-certs" id="topCerts"></ul><details class="all"><summary data-t="allCerts">${T.allCerts}</summary><div id="certs"></div></details></section>
+</div>
 </main>
-<section class="end" id="contact"><img class="land" src="assets/scene/night.webp" alt="" width="2560" height="1156" loading="lazy" aria-hidden="true"><img class="planet" src="assets/scene/planet.webp" alt="" width="900" height="539" loading="lazy" aria-hidden="true">
+<section class="end" id="contact"><img class="land" src="assets/scene/night.webp" alt="" width="2560" height="1156" loading="lazy" aria-hidden="true"><img class="planet" src="assets/scene/planet.webp" alt="" width="900" height="539" loading="lazy" aria-hidden="true">${rocket('2', 'rocket2')}
 <div class="wrap">${t('h2', 'conT')}${t('p', 'contactBody', 'lead')}
 <div class="card"><div class="end-grid"><div><a class="mail" href="mailto:saharismail2001@gmail.com" dir="ltr">saharismail2001<wbr>@gmail.com</a><ul class="social">${social.map(([h, n]) => `<li><a href="${h}" target="_blank" rel="noopener">${n}</a></li>`).join('')}<li><a href="Sahar_Sultan_CV.pdf" download data-t="downloadCv">${T.downloadCv}</a></li></ul></div>
 <form id="form"><div class="two">${field('fName', 'formName', 'formNamePh', 'text', 'name')}${field('fEmail', 'formEmail', 'formEmailPh', 'email', 'email')}</div>${field('fSubject', 'formSubject', 'formSubjectPh', 'text', 'off')}<label>${t('span', 'formMessage')}<textarea id="fMessage" rows="4" required data-ph="formMessagePh" placeholder="${T.formMessagePh}"></textarea></label><button class="btn" type="submit" data-t="sendEmail">${T.sendEmail}</button></form></div></div></div>
 <footer><div class="wrap">${mark}${t('span', 'name')}${t('span', 'role')}<span>© 2026</span></div></footer></section>
 <dialog id="view"><button type="button" id="close">×</button><div id="body"></div></dialog>
+${libs('')}
 <script type="module" src="js/app.js?v=${V}"></script>
 </body></html>
 `);

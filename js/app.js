@@ -1,4 +1,5 @@
-import { TEXT, CERTS } from './content.js?v=12';
+import { TEXT, CERTS } from './content.js?v=13';
+import * as M from './motion.js?v=13';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const root = document.documentElement;
@@ -16,25 +17,27 @@ function setLang(next) {
   if (y > .01) scrollTo({ top: y * (root.scrollHeight - innerHeight), behavior: 'instant' });
   try { localStorage.setItem('lang', lang); } catch {}
 }
-$('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+$('#lang').addEventListener('click', e => M.swap(e.currentTarget, () => setLang(lang === 'en' ? 'ar' : 'en')));
 
-/* The top bar turns solid once the page leaves the opening. Nothing else moves. */
+/* The top bar turns solid once the page leaves the opening. The motion itself lives in motion.js. */
 function update() { root.classList.toggle('lit', scrollY > 30); }
 let asked = false; addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; update(); }); } }, { passive: true });
 
 /* Menu */
-const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); };
+const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); if (on) M.menuIn($('#nav')); };
 menu.addEventListener('click', () => openMenu(!root.classList.contains('menu')));
 addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
 $('#nav').addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
 
-/* A full picture, with its caption */
-const view = $('#view'), body = $('#body');
+/* A full picture, with its caption. It grows out of the picture that was pressed and goes back to it. */
+const view = $('#view'), body = $('#body'); let from = null;
 document.addEventListener('click', e => {
   const shot = e.target.closest('button.shot'); if (!shot) return;
-  const i = shot.querySelector('img'), n = new Image(), p = document.createElement('p'); n.src = i.src; n.alt = i.alt; p.textContent = i.alt; body.replaceChildren(n, p); view.showModal();
+  const i = shot.querySelector('img'), n = new Image(), p = document.createElement('p'); n.src = i.src; n.alt = i.alt; p.textContent = i.alt; body.replaceChildren(n, p); view.showModal(); from = i; M.viewIn(i, n, p);
 });
-$('#close').onclick = () => view.close(); view.addEventListener('click', e => { if (e.target === view || e.target === body) view.close(); });
+const shut = () => M.viewOut(view, from, () => view.close());
+$('#close').onclick = shut; view.addEventListener('click', e => { if (e.target === view || e.target === body) shut(); });
+view.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 
 $('#form').addEventListener('submit', e => {
   e.preventDefault(); const v = id => $(id).value.trim();
@@ -43,4 +46,4 @@ $('#form').addEventListener('submit', e => {
 
 let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
 const wanted = new URLSearchParams(location.search).get('lang');
-setLang(TEXT[wanted] ? wanted : TEXT[saved] ? saved : 'en'); update();
+setLang(TEXT[wanted] ? wanted : TEXT[saved] ? saved : 'en'); update(); M.init();

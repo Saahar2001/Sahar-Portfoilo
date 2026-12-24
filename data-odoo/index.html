@@ -16,13 +16,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?v=12" type="image/svg+xml">
+<link rel="icon" href="../assets/icon.svg?v=13" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&family=Markazi+Text:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&text=S&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="../assets/scene/day.webp" fetchpriority="high">
-<link rel="stylesheet" href="../css/site.css?v=12">
+<link rel="stylesheet" href="../css/site.css?v=13">
 <style>
 html[lang=ar] .en,html[lang=en] .ar{display:none}
 h4{margin:0}
@@ -101,8 +101,10 @@ main .pj{padding-block:0}
 }
 </style>
 <script>(()=>{let l=new URLSearchParams(location.search).get('lang');if(l!=='ar'&&l!=='en'){l=null;try{l=localStorage.getItem('workLang')}catch{}}if(l==='en'){const r=document.documentElement;r.lang='en';r.dir='ltr'}})()</script>
+<script>(()=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=document.documentElement,s=sessionStorage,n=s.getItem('nav'),e=performance.getEntriesByType('navigation')[0],k=e?e.type:'';s.removeItem('nav');if(k==='back_forward')return;if(n||!s.getItem('seen')||k==='reload'){r.classList.add('pre');if(n)r.classList.add('quick');setTimeout(()=>{if(!r.classList.contains('go'))r.classList.remove('pre')},4500)}}catch(e){}})()</script>
 </head>
 <body>
+<div class="veil" aria-hidden="true"><div class="veil-in"><svg class="veil-ring" viewBox="-60 -60 120 120"><circle r="56" pathLength="1"/></svg><span class="mark">S</span></div></div><div class="prog" aria-hidden="true"><i></i><svg class="spk tipk" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.1-3.2 3.2-1.1 10 0 3.2 1.1 1.1 3.2 0 10-1.1 3.2-3.2 1.1-10 0-3.2-1.1-1.1-3.2 0-10Z"/></svg></div>
 <a class="skip" href="#analysis"><span class="ar" lang="ar">انتقال إلى المشاريع</span><span class="en" lang="en">Skip to the projects</span></a>
 <header class="top"><a class="me" href="../" data-home><span class="mark" aria-hidden="true">S</span><span><span class="ar" lang="ar">سحر سلطان</span><span class="en" lang="en">Sahar Sultan</span></span></a>
 <nav id="nav"><a href="#analysis"><span class="ar" lang="ar">تحليل المبيعات</span><span class="en" lang="en">Sales analysis</span></a><a href="#odoo"><span class="ar" lang="ar">موديول Odoo</span><span class="en" lang="en">Odoo module</span></a><a href="#contact"><span class="ar" lang="ar">تواصل</span><span class="en" lang="en">Contact</span></a><a class="cta" href="../" data-home><span class="ar" lang="ar">البورتفوليو الكامل</span><span class="en" lang="en">Full portfolio</span></a></nav>
@@ -114,20 +116,21 @@ main .pj{padding-block:0}
 <linearGradient id="rk-bd" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfe2f5"/></linearGradient>
 <linearGradient id="rk-dk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#143b76"/><stop offset="1" stop-color="#3273bd"/></linearGradient>
 <linearGradient id="rk-wn" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b9daf5"/><stop offset="1" stop-color="#5f9fdc"/></linearGradient>
-<clipPath id="rk-bc"><path d="M0-132C24-100 30-52 30 4L30 56L-30 56L-30 4C-30-52-24-100 0-132Z"/></clipPath></defs>
+<clipPath id="rk-bc"><path d="M0-132C24-100 30-52 30 4L30 56L-30 56L-30 4C-30-52-24-100 0-132Z"/></clipPath></defs><g class="rk">
 <path class="trail" d="M-11 64L11 64L30 218L-30 218Z" fill="url(#rk-tr)"/>
 <path d="M-30 2C-54 20-62 56-58 92L-30 58Z" fill="url(#rk-dk)"/><path d="M30 2C54 20 62 56 58 92L30 58Z" fill="url(#rk-dk)"/>
 <path d="M-18 56L18 56L13 70L-13 70Z" fill="#143b76"/>
 <path d="M0-132C24-100 30-52 30 4L30 56L-30 56L-30 4C-30-52-24-100 0-132Z" fill="url(#rk-bd)" stroke="#1d4f93" stroke-opacity=".5" stroke-width="1.4"/>
 <rect x="-40" y="-134" width="80" height="58" fill="url(#rk-dk)" clip-path="url(#rk-bc)"/><rect x="-40" y="-70" width="80" height="6" fill="#6ea8e0" clip-path="url(#rk-bc)"/>
 <circle cy="-30" r="14.5" fill="#143b76"/><circle cy="-30" r="9.8" fill="url(#rk-wn)"/>
-<path d="M0 12C5.5 30 5.5 64 0 88C-5.5 64-5.5 30 0 12Z" fill="url(#rk-dk)"/></svg></div>
+<path d="M0 12C5.5 30 5.5 64 0 88C-5.5 64-5.5 30 0 12Z" fill="url(#rk-dk)"/></g></svg></div>
 <div class="wrap"><div class="intro"><p class="role"><span class="ar" lang="ar">مشروعان شخصيان على بيانات تجريبية</span><span class="en" lang="en">Two personal projects on sample data</span></p>
 <h1><span class="ar" lang="ar">أعمالي في تحليل البيانات و Odoo</span><span class="en" lang="en">My work in data analysis and Odoo</span></h1><div class="rule"><i></i><svg class="spk" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.1-3.2 3.2-1.1 10 0 3.2 1.1 1.1 3.2 0 10-1.1 3.2-3.2 1.1-10 0-3.2-1.1-1.1-3.2 0-10Z"/></svg><i></i></div>
 <p class="sub"><span class="ar" lang="ar">الأول يحلل مبيعات معرض سيارات ويصل إلى نتيجة واضحة: العميل المحتمل الذي يُرد عليه بسرعة يشتري أكثر. والثاني يحوّل هذه النتيجة إلى موديول يعمل داخل Odoo ويقيسها كل يوم.</span><span class="en" lang="en">The first analyses the sales of a car showroom and reaches a clear finding: leads that get a fast answer buy more often. The second turns that finding into a module that runs inside Odoo and measures it every day.</span></p>
 <div class="acts"><a class="btn" href="#analysis"><span class="ar" lang="ar">تحليل مبيعات المعرض</span><span class="en" lang="en">The sales analysis</span></a><a class="btn ghost" href="#odoo"><span class="ar" lang="ar">موديول Odoo</span><span class="en" lang="en">The Odoo module</span></a></div></div></div>
 </section>
 
+<div class="sheet"><svg class="ridge" viewBox="0 0 2880 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="r2" d="M0 150V92C96 92 96 11 192 11C288 11 288 67 384 67C480 67 480 73 576 73C672 73 672 28 768 28C864 28 864 45 960 45C1056 45 1056 63 1152 63C1248 63 1248 26 1344 26C1440 26 1440 26 1536 26C1632 26 1632 44 1728 44C1824 44 1824 32 1920 32C2016 32 2016 36 2112 36C2208 36 2208 20 2304 20C2400 20 2400 71 2496 71C2592 71 2592 59 2688 59C2784 59 2784 30 2880 30V150Z"/><path class="r1" d="M0 150V124C69 124 69 93 137 93C206 93 206 48 274 48C343 48 343 61 411 61C480 61 480 58 549 58C618 58 618 48 686 48C755 48 755 52 823 52C892 52 892 59 960 59C1029 59 1029 58 1097 58C1166 58 1166 99 1234 99C1303 99 1303 68 1371 68C1440 68 1440 101 1509 101C1578 101 1578 119 1646 119C1715 119 1715 91 1783 91C1852 91 1852 109 1920 109C1989 109 1989 68 2057 68C2126 68 2126 84 2194 84C2263 84 2263 99 2331 99C2400 99 2400 68 2469 68C2538 68 2538 66 2606 66C2675 66 2675 115 2743 115C2812 115 2812 112 2880 112V150Z"/></svg>
 <section class="feat" id="analysis"><div class="wrap">
 <article class="pj"><div class="words"><p class="credit"><svg class="spk" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1.1-3.2 3.2-1.1 10 0 3.2 1.1 1.1 3.2 0 10-1.1 3.2-3.2 1.1-10 0-3.2-1.1-1.1-3.2 0-10Z"/></svg><span><span class="ar" lang="ar">مشروع شخصي في تحليل البيانات، على بيانات تجريبية أولّدها بسكربت</span><span class="en" lang="en">Personal project in data analysis, on sample data I generate with a script</span></span></p>
 <h2><span class="ar" lang="ar">تحليل مبيعات معرض سيارات</span><span class="en" lang="en">Showroom sales analytics</span></h2>
@@ -185,9 +188,22 @@ main .pj{padding-block:0}
 <ul class="adds two"><li><b><span class="ar" lang="ar">15 اختباراً آلياً</span><span class="en" lang="en">15 automated tests</span></b><p><span class="ar" lang="ar">تغطي وقت الرد والفئات وقواعد أول تواصل والتنبيه وتجارب القيادة. آخر تشغيل على Odoo 17: نجحت كلها.</span><span class="en" lang="en">They cover the response time and bands, the first contact rules, the alert and the test drive rules. Last run on Odoo 17: all passed.</span></p></li><li><b><span class="ar" lang="ar">حقول محسوبة ومخزنة</span><span class="en" lang="en">Stored computed fields</span></b><p><span class="ar" lang="ar">وقت الرد وفئته محسوبان ومخزنان، فيمكن تجميعهما وفلترتهما في التقارير دون إبطاء قائمة العملاء.</span><span class="en" lang="en">Response time and band are computed and stored, so they can be grouped and filtered in reports without slowing the lead list.</span></p></li><li><b><span class="ar" lang="ar">أول تواصل لا يتغير</span><span class="en" lang="en">The first contact is kept</span></b><p><span class="ar" lang="ar">تسجيل التواصل مرة ثانية لا يحرك التاريخ الأول، فلا يمكن تحسين وقت الرد بعد وقوعه.</span><span class="en" lang="en">Marking a lead as contacted twice does not move the first date, so the response time cannot be improved after the fact.</span></p></li><li><b><span class="ar" lang="ar">قراءة البيانات من خارج Odoo</span><span class="en" lang="en">Reading the data from outside Odoo</span></b><p><span class="ar" lang="ar">أداة Python تقرأ الحالات المغلقة عبر الـ API الخارجي (XML-RPC) بصلاحية قراءة فقط، وتكتب ملف Excel، وتتحقق أن عدد الصفوف يساوي العدد في Odoo.</span><span class="en" lang="en">A Python tool reads closed leads through the external API (XML-RPC), read only, writes an Excel file and checks that the number of rows equals the number Odoo counts.</span></p></li></ul>
 <div class="kit"><b><span class="ar" lang="ar">الأدوات</span><span class="en" lang="en">Tools</span></b><ul class="tags" dir="ltr"><li>Odoo 17</li><li>Python</li><li>PostgreSQL</li><li>XML</li><li>Docker</li></ul></div>
 </section>
+</div>
 </main>
 
-<section class="end" id="contact"><img class="land" src="../assets/scene/night.webp" alt="" width="2560" height="1156" loading="lazy" aria-hidden="true"><img class="planet" src="../assets/scene/planet.webp" alt="" width="900" height="539" loading="lazy" aria-hidden="true">
+<section class="end" id="contact"><img class="land" src="../assets/scene/night.webp" alt="" width="2560" height="1156" loading="lazy" aria-hidden="true"><img class="planet" src="../assets/scene/planet.webp" alt="" width="900" height="539" loading="lazy" aria-hidden="true"><svg class="rocket2" viewBox="-70 -140 140 360" aria-hidden="true"><defs>
+<linearGradient id="rk-tr2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rk-bd2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfe2f5"/></linearGradient>
+<linearGradient id="rk-dk2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#143b76"/><stop offset="1" stop-color="#3273bd"/></linearGradient>
+<linearGradient id="rk-wn2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b9daf5"/><stop offset="1" stop-color="#5f9fdc"/></linearGradient>
+<clipPath id="rk-bc2"><path d="M0-132C24-100 30-52 30 4L30 56L-30 56L-30 4C-30-52-24-100 0-132Z"/></clipPath></defs><g class="rk">
+<path class="trail" d="M-11 64L11 64L30 218L-30 218Z" fill="url(#rk-tr2)"/>
+<path d="M-30 2C-54 20-62 56-58 92L-30 58Z" fill="url(#rk-dk2)"/><path d="M30 2C54 20 62 56 58 92L30 58Z" fill="url(#rk-dk2)"/>
+<path d="M-18 56L18 56L13 70L-13 70Z" fill="#143b76"/>
+<path d="M0-132C24-100 30-52 30 4L30 56L-30 56L-30 4C-30-52-24-100 0-132Z" fill="url(#rk-bd2)" stroke="#1d4f93" stroke-opacity=".5" stroke-width="1.4"/>
+<rect x="-40" y="-134" width="80" height="58" fill="url(#rk-dk2)" clip-path="url(#rk-bc2)"/><rect x="-40" y="-70" width="80" height="6" fill="#6ea8e0" clip-path="url(#rk-bc2)"/>
+<circle cy="-30" r="14.5" fill="#143b76"/><circle cy="-30" r="9.8" fill="url(#rk-wn2)"/>
+<path d="M0 12C5.5 30 5.5 64 0 88C-5.5 64-5.5 30 0 12Z" fill="url(#rk-dk2)"/></g></svg>
 <div class="wrap"><h2><span class="ar" lang="ar">عني</span><span class="en" lang="en">About me</span></h2>
 <p class="lead"><span class="ar" lang="ar">سحر سلطان، أخصائية تحول رقمي في المدينة المنورة. في عملي أتعامل مع بيانات Odoo: أفهم موديلاته، وأستخرج البيانات عبر الـ API، وأحولها إلى تقارير.</span><span class="en" lang="en">Sahar Sultan, digital transformation specialist in Madinah. In my job I work with Odoo data: mapping its models, extracting data through the API and turning it into reports.</span></p>
 <div class="card"><div class="end-grid"><div><a class="mail" href="mailto:saharismail2001@gmail.com" dir="ltr">saharismail2001<wbr>@gmail.com</a>
@@ -196,8 +212,10 @@ main .pj{padding-block:0}
 <div class="pacts"><a class="btn" href="../" data-home><span class="ar" lang="ar">البورتفوليو الكامل</span><span class="en" lang="en">Full portfolio</span></a></div></div></div></div></div>
 <footer><div class="wrap"><span class="mark" aria-hidden="true">S</span><span><span class="ar" lang="ar">سحر سلطان</span><span class="en" lang="en">Sahar Sultan</span></span><span><span class="ar" lang="ar">أخصائية تحول رقمي</span><span class="en" lang="en">Digital Transformation Specialist</span></span><span>© 2026</span></div></footer></section>
 <dialog id="view"><button type="button" id="close" aria-label="إغلاق">×</button><div id="body"></div></dialog>
-<script>
-(() => {
+<script defer src="../js/vendor/gsap.min.js"></script><script defer src="../js/vendor/ScrollTrigger.min.js"></script><script defer src="../js/vendor/SplitText.min.js"></script><script defer src="../js/vendor/lenis.min.js"></script>
+<script type="module">
+import * as M from '../js/motion.js?v=13';
+{
   const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const title = {"ar":"سحر سلطان، أعمال تحليل البيانات و Odoo","en":"Sahar Sultan, data analysis and Odoo work"}, btn = $('#lang');
   /* Language: the choice stays on this page, and the links back to the portfolio carry it */
@@ -209,24 +227,27 @@ main .pj{padding-block:0}
     if (y > .01) scrollTo({ top: y * (root.scrollHeight - innerHeight), behavior: 'instant' });
     if (keep) { try { localStorage.setItem('workLang', l); } catch {} }
   }
-  btn.addEventListener('click', () => set(root.lang === 'ar' ? 'en' : 'ar', true));
+  btn.addEventListener('click', () => M.swap(btn, () => set(root.lang === 'ar' ? 'en' : 'ar', true)));
   set(root.lang === 'en' ? 'en' : 'ar');
   /* The top bar turns solid once the page leaves the opening */
   const update = () => root.classList.toggle('lit', scrollY > 30); let asked = false;
   addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; update(); }); } }, { passive: true }); update();
   /* Menu */
-  const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); };
+  const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); if (on) M.menuIn($('#nav')); };
   menu.addEventListener('click', () => openMenu(!root.classList.contains('menu')));
   addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
   /* A full picture, with its caption */
-  const view = $('#view'), body = $('#body');
+  const view = $('#view'), body = $('#body'); let from = null;
   document.addEventListener('click', e => {
     const shot = e.target.closest('button.shot'); if (!shot) return;
-    const i = shot.querySelector('img'), n = new Image(), p = document.createElement('p'); n.src = i.src; n.alt = i.alt; p.textContent = i.alt; body.replaceChildren(n, p); view.showModal();
+    const i = shot.querySelector('img'), n = new Image(), p = document.createElement('p'); n.src = i.src; n.alt = i.alt; p.textContent = i.alt; body.replaceChildren(n, p); view.showModal(); from = i; M.viewIn(i, n, p);
   });
-  $('#close').onclick = () => view.close(); view.addEventListener('click', e => { if (e.target === view || e.target === body) view.close(); });
-})();
+  const shut = () => M.viewOut(view, from, () => view.close());
+  $('#close').onclick = shut; view.addEventListener('click', e => { if (e.target === view || e.target === body) shut(); });
+  view.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  M.init();
+}
 </script>
 </body>
 </html>

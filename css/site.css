@@ -51,7 +51,7 @@ h1{font:340 clamp(31px,8.4vw,68px)/1.1 Jost,sans-serif;letter-spacing:.2em;text-
 .rule{display:flex;align-items:center;gap:12px;max-width:440px;margin:16px 0;color:var(--ink)}
 .rule i{flex:1;height:1.5px;background:currentColor;opacity:.45}
 .spk{width:15px;height:15px;fill:currentColor;flex:none}
-.say{font:400 clamp(19px,2.1vw,25px)/1.4 var(--f);color:var(--deep);max-width:24em}
+.say{font:400 clamp(19px,2.1vw,25px)/1.4 var(--f);color:var(--deep);max-width:24em;text-wrap:balance}
 [lang=ar] .say{font:500 clamp(23px,2.6vw,31px)/1.45 var(--fd)}
 .sub{margin-top:8px;max-width:31em;font-size:16px}
 .acts,.pacts{display:flex;flex-wrap:wrap;gap:10px}
@@ -212,7 +212,54 @@ html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 a,button,.all summary{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='-15 -15 30 30' fill='none' stroke-linecap='round'%3E%3Ccircle r='12.4' stroke='%23fff' stroke-width='3.6'/%3E%3Ccircle r='12.4' stroke='%230b2856' stroke-width='1.5'/%3E%3Cpath stroke='%23fff' stroke-width='4' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath stroke='%230b2856' stroke-width='1.7' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3C/svg%3E") 15 15,pointer}
 }
 
-/* The page stays still: nothing slides in and nothing moves with the scroll. Colour changes on hover are the only transitions. */
+/* Motion. js/motion.js switches it on with the class "mo" on <html>. Without that class, or when the visitor asked
+   for less motion, the page is whole and still. Nothing moves by itself: things answer the scroll or a press. */
+/* The veil: the page opens from her S in a ring, and the same ring closes and opens between pages and languages. */
+.veil{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:linear-gradient(#cfe3f6,#f7fbff 72%)}
+.pre .veil,.veil.on{display:grid}
+.veil-in{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.veil.on .veil-in{visibility:hidden}
+.veil.on.sig .veil-in{visibility:visible}
+.veil-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;rotate:-90deg}
+.veil-ring circle{fill:none;stroke:#1d549f;stroke-width:1.6;stroke-dasharray:1 1.2;stroke-linecap:round}
+.veil .mark{width:92px;height:92px;font-size:60px;box-shadow:0 12px 30px -14px rgba(20,59,118,.4)}
+.pre .veil .mark{opacity:0;transition:opacity .45s}
+.pre .veil.in .mark{opacity:1}
+.pre.quick .veil .mark{opacity:1}
+.pre:not(.quick) .veil-ring circle{stroke-dashoffset:1}
+/* The opening scene stays in place while the rest of the page climbs over it behind a ridge of snow. */
+.ridge{display:none}
+.mo .hero{position:sticky;top:var(--stick,0px)}
+.mo .sheet{position:relative;z-index:1;background:var(--snow)}
+.mo .ridge{display:block;position:absolute;inset:auto 0 calc(100% - 1px);width:100%;height:clamp(60px,10vw,150px);pointer-events:none}
+.r1,.r2{transform-box:fill-box;transform-origin:50% 100%}
+.r1{fill:var(--snow);transform:scaleY(var(--r1,1))}
+.r2{fill:#dcebf8;transform:scaleY(var(--r2,1))}
+/* The two night scenes rise like a horizon: a curved edge that flattens as it climbs. */
+.mo .band{border-radius:50%/var(--a1,0px) var(--a1,0px) var(--a2,0px) var(--a2,0px)}
+.mo .end{border-radius:50% 50% 0 0/var(--a1,0px) var(--a1,0px) 0 0}
+.rocket2{display:none}
+.mo .end .rocket2{display:block;position:absolute;z-index:-1;height:auto;width:clamp(34px,4vw,52px);inset-block-start:clamp(70px,9vw,120px);inset-inline-end:clamp(150px,29vw,400px);rotate:38deg}
+[dir=rtl].mo .end .rocket2{rotate:-38deg}
+/* The line that follows the scroll, with a snowflake turning at its tip. */
+.prog{display:none}
+.mo .prog{display:block;position:fixed;inset:0 0 auto;height:3px;z-index:40;pointer-events:none;--p:0}
+.prog i{position:absolute;inset:0;background:linear-gradient(90deg,var(--sky),var(--blue));transform:scaleX(var(--p));transform-origin:0 0}
+[dir=rtl] .prog i{background:linear-gradient(270deg,var(--sky),var(--blue));transform-origin:100% 0}
+.prog .tipk{position:absolute;top:-1px;width:15px;height:15px;inset-inline-start:calc(var(--p)*100% - 8px);color:var(--blue);rotate:calc(var(--p)*900deg);opacity:min(1,calc(var(--p)*50));filter:drop-shadow(0 0 2px #fff)}
+/* Lines of text rise from behind their own edge. The room above and below keeps Arabic marks whole. */
+.ln-mask{padding-block:.24em;margin-block:0 -.48em}
+.ln-mask:first-child{margin-top:-.24em}
+.ln-mask:last-child{margin-bottom:-.24em}
+/* A word beside the pointer over a picture that opens. */
+.tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:5px 13px;border-radius:999px;background:var(--deep);color:#fff;font:500 13px/1.5 var(--f);white-space:nowrap;opacity:0}
+/* The picture window dims in and out. */
+.mo dialog[open]::backdrop{animation:dim .45s}
+.mo dialog.out::backdrop{opacity:0;transition:opacity .32s}
+@keyframes dim{from{opacity:0}}
+html.lenis{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+@media(max-width:700px){.mo .end .rocket2{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media(max-width:900px){

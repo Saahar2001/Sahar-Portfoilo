@@ -2,11 +2,11 @@
 // The page for the two personal projects: the showroom sales analysis and the Odoo module.
 // It wears the portfolio's own stylesheet (css/site.css) and adds only what this page needs,
 // so a change to that stylesheet shows here too: rebuild both pages and look at both.
-// Arabic comes first, English is on the button. Nothing on the page moves.
+// Arabic comes first, English is on the button. The motion is the portfolio's own: js/motion.js.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { V, spark, mark, rocket } from './parts.mjs';
+import { V, spark, mark, rocket, ridge, veil, prog, early, libs } from './parts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = 1; // version of this page's own pictures
@@ -140,21 +140,24 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="../css/site.css?v=${V}">
 <style>${css}</style>
 <script>(()=>{let l=new URLSearchParams(location.search).get('lang');if(l!=='ar'&&l!=='en'){l=null;try{l=localStorage.getItem('workLang')}catch{}}if(l==='en'){const r=document.documentElement;r.lang='en';r.dir='ltr'}})()</script>
+${early}
 </head>
 <body>
+${veil}${prog}
 <a class="skip" href="#analysis">${t('انتقال إلى المشاريع', 'Skip to the projects')}</a>
 <header class="top"><a class="me" href="../" data-home>${mark}<span>${t('سحر سلطان', 'Sahar Sultan')}</span></a>
 <nav id="nav"><a href="#analysis">${t('تحليل المبيعات', 'Sales analysis')}</a><a href="#odoo">${t('موديول Odoo', 'Odoo module')}</a><a href="#contact">${t('تواصل', 'Contact')}</a><a class="cta" href="../" data-home>${t('البورتفوليو الكامل', 'Full portfolio')}</a></nav>
 <div class="tools"><button type="button" id="lang" lang="en">English</button><button type="button" id="menu" aria-expanded="false" aria-controls="nav">${t('القائمة', 'Menu')}</button></div></header>
 <main>
 <section class="hero page" id="home">
-<div class="scene" aria-hidden="true"><img class="land" src="../assets/scene/day.webp" alt="" width="2560" height="1333" fetchpriority="high"><img class="planet" src="../assets/scene/planet.webp" alt="" width="900" height="539">${rocket}</div>
+<div class="scene" aria-hidden="true"><img class="land" src="../assets/scene/day.webp" alt="" width="2560" height="1333" fetchpriority="high"><img class="planet" src="../assets/scene/planet.webp" alt="" width="900" height="539">${rocket()}</div>
 <div class="wrap"><div class="intro"><p class="role">${t('مشروعان شخصيان على بيانات تجريبية', 'Two personal projects on sample data')}</p>
 <h1>${t('أعمالي في تحليل البيانات و Odoo', 'My work in data analysis and Odoo')}</h1><div class="rule"><i></i>${spark()}<i></i></div>
 <p class="sub">${t('الأول يحلل مبيعات معرض سيارات ويصل إلى نتيجة واضحة: العميل المحتمل الذي يُرد عليه بسرعة يشتري أكثر. والثاني يحوّل هذه النتيجة إلى موديول يعمل داخل Odoo ويقيسها كل يوم.', 'The first analyses the sales of a car showroom and reaches a clear finding: leads that get a fast answer buy more often. The second turns that finding into a module that runs inside Odoo and measures it every day.')}</p>
 <div class="acts"><a class="btn" href="#analysis">${t('تحليل مبيعات المعرض', 'The sales analysis')}</a><a class="btn ghost" href="#odoo">${t('موديول Odoo', 'The Odoo module')}</a></div></div></div>
 </section>
 
+<div class="sheet">${ridge}
 <section class="feat" id="analysis"><div class="wrap">
 <article class="pj"><div class="words"><p class="credit">${spark()}<span>${t('مشروع شخصي في تحليل البيانات، على بيانات تجريبية أولّدها بسكربت', 'Personal project in data analysis, on sample data I generate with a script')}</span></p>
 <h2>${t('تحليل مبيعات معرض سيارات', 'Showroom sales analytics')}</h2>
@@ -229,9 +232,10 @@ ${part('كيف بنيته', 'How it is built')}
 ])}</ul>
 ${kit(['Odoo 17', 'Python', 'PostgreSQL', 'XML', 'Docker'])}
 </section>
+</div>
 </main>
 
-<section class="end" id="contact"><img class="land" src="../assets/scene/night.webp" alt="" width="2560" height="1156" loading="lazy" aria-hidden="true"><img class="planet" src="../assets/scene/planet.webp" alt="" width="900" height="539" loading="lazy" aria-hidden="true">
+<section class="end" id="contact"><img class="land" src="../assets/scene/night.webp" alt="" width="2560" height="1156" loading="lazy" aria-hidden="true"><img class="planet" src="../assets/scene/planet.webp" alt="" width="900" height="539" loading="lazy" aria-hidden="true">${rocket('2', 'rocket2')}
 <div class="wrap"><h2>${t('عني', 'About me')}</h2>
 <p class="lead">${t('سحر سلطان، أخصائية تحول رقمي في المدينة المنورة. في عملي أتعامل مع بيانات Odoo: أفهم موديلاته، وأستخرج البيانات عبر الـ API، وأحولها إلى تقارير.', 'Sahar Sultan, digital transformation specialist in Madinah. In my job I work with Odoo data: mapping its models, extracting data through the API and turning it into reports.')}</p>
 <div class="card"><div class="end-grid"><div><a class="mail" href="mailto:saharismail2001@gmail.com" dir="ltr">saharismail2001<wbr>@gmail.com</a>
@@ -240,8 +244,10 @@ ${kit(['Odoo 17', 'Python', 'PostgreSQL', 'XML', 'Docker'])}
 <div class="pacts"><a class="btn" href="../" data-home>${t('البورتفوليو الكامل', 'Full portfolio')}</a></div></div></div></div></div>
 <footer><div class="wrap">${mark}<span>${t('سحر سلطان', 'Sahar Sultan')}</span><span>${t('أخصائية تحول رقمي', 'Digital Transformation Specialist')}</span><span>© 2026</span></div></footer></section>
 <dialog id="view"><button type="button" id="close" aria-label="إغلاق">×</button><div id="body"></div></dialog>
-<script>
-(() => {
+${libs('../')}
+<script type="module">
+import * as M from '../js/motion.js?v=${V}';
+{
   const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const title = ${JSON.stringify({ ar: meta.ar.title, en: meta.en.title })}, btn = $('#lang');
   /* Language: the choice stays on this page, and the links back to the portfolio carry it */
@@ -253,24 +259,27 @@ ${kit(['Odoo 17', 'Python', 'PostgreSQL', 'XML', 'Docker'])}
     if (y > .01) scrollTo({ top: y * (root.scrollHeight - innerHeight), behavior: 'instant' });
     if (keep) { try { localStorage.setItem('workLang', l); } catch {} }
   }
-  btn.addEventListener('click', () => set(root.lang === 'ar' ? 'en' : 'ar', true));
+  btn.addEventListener('click', () => M.swap(btn, () => set(root.lang === 'ar' ? 'en' : 'ar', true)));
   set(root.lang === 'en' ? 'en' : 'ar');
   /* The top bar turns solid once the page leaves the opening */
   const update = () => root.classList.toggle('lit', scrollY > 30); let asked = false;
   addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; update(); }); } }, { passive: true }); update();
   /* Menu */
-  const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); };
+  const menu = $('#menu'), openMenu = on => { root.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); if (on) M.menuIn($('#nav')); };
   menu.addEventListener('click', () => openMenu(!root.classList.contains('menu')));
   addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
   /* A full picture, with its caption */
-  const view = $('#view'), body = $('#body');
+  const view = $('#view'), body = $('#body'); let from = null;
   document.addEventListener('click', e => {
     const shot = e.target.closest('button.shot'); if (!shot) return;
-    const i = shot.querySelector('img'), n = new Image(), p = document.createElement('p'); n.src = i.src; n.alt = i.alt; p.textContent = i.alt; body.replaceChildren(n, p); view.showModal();
+    const i = shot.querySelector('img'), n = new Image(), p = document.createElement('p'); n.src = i.src; n.alt = i.alt; p.textContent = i.alt; body.replaceChildren(n, p); view.showModal(); from = i; M.viewIn(i, n, p);
   });
-  $('#close').onclick = () => view.close(); view.addEventListener('click', e => { if (e.target === view || e.target === body) view.close(); });
-})();
+  const shut = () => M.viewOut(view, from, () => view.close());
+  $('#close').onclick = shut; view.addEventListener('click', e => { if (e.target === view || e.target === body) shut(); });
+  view.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  M.init();
+}
 </script>
 </body>
 </html>
