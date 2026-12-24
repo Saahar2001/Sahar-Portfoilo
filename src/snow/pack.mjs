@@ -1,14 +1,13 @@
 /* node pack.mjs frames out : each reel becomes one file, so the page asks for four files and not for 588.
    What a file holds: how many pictures (4 bytes), then the number and the length of each one (4 + 4 bytes),
-   then the pictures one after another, rough first, then finer and finer. */
+   then the pictures one after another: first those a scene rests on, then all in the order of the story. */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const [FROM, OUT] = process.argv.slice(2); mkdirSync(OUT, { recursive: true });
 for (const reel of ['g', 'gm', 'd', 'dm']) {
   const files = readdirSync(`${FROM}/${reel}`).filter(f => f.endsWith('.webp')).sort(), n = files.length, order = [], seen = new Set();
-  const add = (k, at) => { if (!seen.has(k)) { seen.add(k); if (at === undefined) order.push(k); else order.splice(at, 0, k); } };
-  add(n - 1); order.length = 0;
-  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < n; i += step) add(i);
-  order.splice(6, 0, n - 1);
+  const add = k => { if (!seen.has(k)) { seen.add(k); order.push(k); } };
+  for (const k of reel[0] === 'g' ? [0, 48, 94, n - 1, 36] : [0, 16, 32, 48, 64, 80, 96, 112, 128, n - 1]) add(k);
+  for (let i = 0; i < n; i++) add(i);
   const data = order.map(k => readFileSync(`${FROM}/${reel}/${String(k).padStart(3, '0')}.webp`)), head = new Uint32Array(1 + 2 * n);
   head[0] = n; order.forEach((k, i) => { head[1 + 2 * i] = k; head[2 + 2 * i] = data[i].length; });
   if (new Set(order).size !== n) throw new Error('a picture is missing or doubled in ' + reel);

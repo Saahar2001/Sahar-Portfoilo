@@ -1,37 +1,12 @@
 /* All drawing. Every pass works in screen pixels, with the origin at the top left. */
 
-const HEAD = `#version 300 es
-precision highp float;
-in vec2 v; out vec4 o;
-uniform vec2 res;
-float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-}
-float fbm(vec2 p) { return noise(p) * .5 + noise(p * 2.1 + 7.) * .27 + noise(p * 4.3 + 3.) * .15 + noise(p * 8.7) * .08; }
-mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
-float grey(vec3 c) { return dot(c, vec3(.299, .587, .114)); }
-/* a six sided window; flat sides above and below, or left and right */
-float hexFlat(vec2 p) { p = abs(p); return max(p.y, p.y * .5 + p.x * .8660254); }
-float hexSide(vec2 p) { p = abs(p); return max(p.x, p.x * .5 + p.y * .8660254); }
-`;
+import { HEAD, ICE } from './head.js';
 
 /* -------- the hand: air behind, wool and ice in front -------- */
-export const HAND = HEAD + `
-uniform sampler2D air, wool, flake, crystal;
-uniform vec2 C, lamp, fall, tilt;
-uniform float s, sb, roll, flip, spin, near, open, alpha, dusk, dawn, ice, woolShow, grain;
+export const HAND = HEAD + ICE + `
+uniform sampler2D air, wool;
+uniform float sb, open, alpha, dusk, dawn, grown, woolShow, grain, lit, deep;
 uniform vec4 shade;
-
-vec2 lay(vec2 q) {
-  /* the thin plate turned in space, seen with perspective */
-  float cy = cos(tilt.x), sy = sin(tilt.x), cx = cos(tilt.y), sx = sin(tilt.y);
-  vec3 X = vec3(cy, sx * sy, -cx * sy), Y = vec3(0., cx, sx);
-  vec2 n = q / 380.; float k = .24;
-  mat2 M = mat2(X.x - n.x * X.z * k, X.y - n.y * X.z * k, Y.x - n.x * Y.z * k, Y.y - n.y * Y.z * k);
-  return rot(-spin) * (inverse(M) * q);
-}
 void main() {
   vec2 p = v * res, d = rot(-roll) * (p - C); d.x *= flip;
   vec2 pic = vec2(735., 620.) + d / s, far = vec2(735., 620.) + d / sb;
@@ -42,28 +17,21 @@ void main() {
     vec4 k = texture(wool, clamp(wc, .001, .999));
     col = mix(col, k.rgb, k.a * woolShow * smoothstep(1., .97, w.x));
   }
+  /* the night we come from: it lies behind the flake and behind the name */
+  col *= mix(vec3(1.), vec3(.52, .70, .86), deep);
   vec2 q = lay(d / s - fall);
   float hex = hexSide(q);
-  vec2 u = q / 768. + .5, uc = q * 2.5 / 2048. + .5;
-  if (ice > 0. && max(abs(q.x), abs(q.y)) < 384.) {
-    vec4 f = texture(flake, u);
-    vec3 big = texture(crystal, uc).rgb;
-    vec3 L = mix(f.rgb, big * 1.05, near);
-    /* light has a side: edges that look at the lamp burn, the others stay blue */
-    vec2 e = vec2(2.2, 0.) / 768.;
-    vec3 k3 = vec3(.299, .587, .114);
-    float gx = dot(textureLod(flake, u + e.xy, 1.2).rgb - textureLod(flake, u - e.xy, 1.2).rgb, k3);
-    float gy = dot(textureLod(flake, u + e.yx, 1.2).rgb - textureLod(flake, u - e.yx, 1.2).rgb, k3);
-    vec2 ec = vec2(3., 0.) / 2048.;
-    float bx = dot(textureLod(crystal, uc + ec.xy, 1.).rgb - textureLod(crystal, uc - ec.xy, 1.).rgb, k3);
-    float by = dot(textureLod(crystal, uc + ec.yx, 1.).rgb - textureLod(crystal, uc - ec.yx, 1.).rgb, k3);
-    vec2 g = rot(spin) * mix(vec2(gx, gy), vec2(bx, by), near);
-    float side = dot(g, lamp) * 2.9;
-    float lum = grey(L);
-    L *= clamp(1.02 + side, .45, 2.1);
-    L += vec3(.62, .8, 1.) * lum * max(0., side) * .55;
-    float body = mix(f.a, smoothstep(.02, .25, lum), near);
-    col = col * (1. - .17 * body * ice) + L * ice;
+  if (grown > 0.) {
+    vec4 f = flakeAt(q);
+    /* it grows from its heart, and burns where the snow lands on it */
+    if (grown < 1.) { float e = grown * 450. - hex - (noise(q * .05) - .5) * 52.; f *= smoothstep(-4., 30., e); f.rgb *= 1. + 1.7 * exp(-e * e / 1900.) * (1. - grown * grown); }
+    /* every finished line of the letter lights two arms */
+    if (lit > 0.) {
+      float t = mod(atan(q.x, -q.y) / 1.0471976 + .5, 6.), far_ = length(q), on = clamp(lit - floor(t), 0., 1.) * smoothstep(60., 170., far_), off = abs(fract(t) - .5) * 1.0471976 * far_;
+      f.rgb *= 1. + on * vec3(1.25, .62, .42);
+      col += on * vec3(.34, .15, .11) * exp(-off * off / 1700.) * smoothstep(400., 320., far_);
+    }
+    col = col * (1. - .17 * f.a) + f.rgb;
   }
   /* the hour of the day */
   vec3 warm = col * vec3(1.12, .99, .94) + vec3(.44, .20, .08) * pow(smoothstep(1.05, .0, distance(v * vec2(1., .8), vec2(flip > 0. ? .44 : .56, .74))), 1.35) + vec3(.10, .045, .03);
@@ -332,4 +300,19 @@ void main() {
     cover = t.a * ice * .17;
   }
   o = vec4(add, cover) * alpha;
+}`;
+
+/* -------- one picture of a small sheet, enlarged softly. It stands in for a film picture that is still on its way -------- */
+export const SKETCH = `#version 300 es
+precision highp float;
+in vec2 v; out vec4 o;
+uniform sampler2D sheet;
+uniform vec4 cell;
+uniform vec2 size;
+void main() {
+  vec2 p = cell.xy + vec2(v.x, 1. - v.y) * cell.zw, c = floor(p - .5) + .5, f = p - c, e = 1. - f;
+  vec2 w0 = e * e * e / 6., w1 = (4. - 6. * f * f + 3. * f * f * f) / 6., w3 = f * f * f / 6., w2 = 1. - w0 - w1 - w3;
+  vec2 a = w0 + w1, b = w2 + w3, lo = cell.xy + .5, hi = cell.xy + cell.zw - .5;
+  vec2 s = clamp(c - 1. + w1 / a, lo, hi) / size, t = clamp(c + 1. + w3 / b, lo, hi) / size;
+  o = vec4((texture(sheet, s).rgb * a.x + texture(sheet, vec2(t.x, s.y)).rgb * b.x) * a.y + (texture(sheet, vec2(s.x, t.y)).rgb * a.x + texture(sheet, t).rgb * b.x) * b.y, 1.);
 }`;

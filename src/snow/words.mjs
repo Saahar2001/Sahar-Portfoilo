@@ -17,6 +17,9 @@ export const NEW = {
     pathQ: 'كيف أخذت هذا الشكل؟', pathA: 'تبدأ حبة الثلج من ذرة غبار في أعلى السحاب، وتكبر في كل طبقة تمر بها. وهذه طبقات طريقي.',
     ch1: '2025', ch2: 'صيف 2026', ch3: 'خريف 2026 وحتى الآن',
     pTak: 'نادي تكافل الاجتماعي', pOdoo: 'موديول CRM على Odoo',
+    send: 'أرسل الرسالة', sending: 'جارٍ الإرسال', needName: 'اكتب اسمك', needEmail: 'اكتب بريدًا صحيحًا', needMsg: 'اكتب رسالتك', mailSubject: 'رسالة من الموقع: ',
+    sentT: 'وصلتني رسالتك', sentP: 'سأرد عليك على بريدك. شكرًا لأنك كتبت.', more: 'اكتب رسالة أخرى', failT: 'لم تصل من هنا', failP: 'كلماتك محفوظة. أرسلها من بريدك بضغطة.', openMail: 'افتح البريد', byEmail: 'البريد', byCv: 'السيرة الذاتية', byWa: 'واتساب',
+    topCerts: 'أبرز البرامج', navStart: 'البداية', navTools: 'الأدوات', navAbout: 'نبذة عني', navCourses: 'الدورات', back: 'رجوع',
     land: 'من يدي إلى يدك.', again: 'من البداية', wa: 'واتساب',
   },
   en: {
@@ -36,16 +39,20 @@ export const NEW = {
     pathQ: 'How did it take this shape?', pathA: 'A snowflake starts as a speck of dust high in the clouds, and grows in every layer it falls through. These are the layers of my road.',
     ch1: '2025', ch2: 'Summer 2026', ch3: 'Autumn 2026 to now',
     pTak: 'Takaful Social Club', pOdoo: 'the Odoo CRM module',
+    send: 'Send message', sending: 'Sending', needName: 'Write your name', needEmail: 'Write a valid email', needMsg: 'Write your message', mailSubject: 'Message from the website: ',
+    sentT: 'I got your message', sentP: 'I will answer by email. Thank you for writing.', more: 'Write another', failT: 'It did not go through', failP: 'Your words are safe. Send them from your own email.', openMail: 'Open email', byEmail: 'Email', byCv: 'My CV', byWa: 'WhatsApp',
+    topCerts: 'Featured programs', navStart: 'Start', navTools: 'Tools', navAbout: 'About', navCourses: 'Courses', back: 'Back',
     land: 'From my hand to yours.', again: 'Back to the start', wa: 'WhatsApp',
   },
 };
 
 // Six arms. Each technology with the place it was used, only where her own pages or CV say so.
+/* six fields; every tool with the name of its mark in logos.mjs */
 export const ARMS = [
-  ['d1', [['Power BI', 'salT'], ['Python', 'showT'], ['SQL', 'showT'], ['Excel', 'showT'], ['PostgreSQL', 'ibtikarO']]],
-  ['d2', [['@xMl', 'amaT'], ['@xClaude', ''], ['@xOpenai', ''], ['Whisper', 'basiratkO']]],
-  ['d3', [['@xErp', 'factoryO'], ['@xOdoo', 'factoryO'], ['@xReq', ''], ['@xFlow', 'ibtikarO'], ['@xKpi', ''], ['@xRep', '']]],
-  ['d4', [['React', 'harakaO'], ['Next.js', 'ibtikarO'], ['TypeScript', 'ibtikarO'], ['Flutter', 'raqT'], ['NestJS', 'ibtikarO'], ['FastAPI', 'raqT'], ['Docker', 'pOdoo']]],
-  ['d5', [['@xServ', 'factoryO'], ['@xNet', 'factoryO'], ['@xMail', 'factoryO'], ['@xSupport', '']]],
-  ['d6', [['Raspberry Pi', ''], ['Arduino', 'pTak'], ['EEG', 'raqT'], ['OpenBCI', '']]],
+  ['d1', [['Power BI', 'powerbi'], ['Python', 'python'], ['SQL', 'sql'], ['Excel', 'excel'], ['PostgreSQL', 'postgres']]],
+  ['d2', [['@xMl', 'ml'], ['@xClaude', 'claude'], ['@xOpenai', 'openai'], ['Whisper', 'whisper']]],
+  ['d3', [['@xErp', 'erp'], ['@xOdoo', 'odoo'], ['@xReq', 'req'], ['@xFlow', 'flow'], ['@xKpi', 'kpi'], ['@xRep', 'rep']]],
+  ['d4', [['React', 'react'], ['Next.js', 'next'], ['TypeScript', 'typescript'], ['Flutter', 'flutter'], ['NestJS', 'nest'], ['FastAPI', 'fastapi'], ['Docker', 'docker']]],
+  ['d5', [['@xServ', 'serv'], ['@xNet', 'net'], ['@xMail', 'mail'], ['@xSupport', 'support']]],
+  ['d6', [['Raspberry Pi', 'raspberry'], ['Arduino', 'arduino'], ['EEG', 'eeg'], ['OpenBCI', 'bci']]],
 ];
