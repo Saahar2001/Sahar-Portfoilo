@@ -70,7 +70,7 @@ export function film({ $, $$, plain, rail }) {
       if (t === 'proj') { s.arr = 370; s.gap = 118; len = s.arr + n * s.gap + 80; }
       if (t === 'pair') { s.arr = 360; len = s.arr + 110; }
       if (t === 'night') { s.arr = 420; s.gap = 200; len = s.arr + n * s.gap + 90; }
-      if (t === 'path') { s.arr = 440; len = s.arr + 130; }
+      if (t === 'path') { s.arr = 440; len = s.arr + (tall ? 230 : 130); }
       if (t === 'land') len = H + 340;
       if (s.arr) s.stops = Array.from({ length: n + 1 }, (_, j) => s.arr + j * s.gap);
       if (t !== 'flow') s.el.style.height = len + 'px'; s.len = len;
@@ -316,7 +316,7 @@ export function film({ $, $$, plain, rail }) {
       const p = S[s.i - 1], t = clamp(u / s.arr), k = easy(t), first = pose(-1), x = first.x, w = ramp(.5, .9, t), end = ramp(.55, .95, t), sm = first.s;
       sky(0, skyLook(0)); if (end < 1) night.draw({ act: 5, H: [mix(night.H[0], x, ramp(0, .9, t)), mix(night.H[1], H * .53, ramp(0, .9, t))], s: mix(night.s, sm * .42, k), turn: k * dir * 1.7, quiet: 1 - ramp(0, .2, t), dim: mix(.30, 1, ramp(0, .25, t)), frozen: mix(1.04, .09, ramp(.05, .92, t)), alpha: 1 - end, sweep: 2 });
       flake(x, H * .53, sm, first.f, end, 0); const o = 1 - ramp(0, .16, t); if (o) { arms.forEach((e, j) => e.classList.toggle('on', j === 5)); night.carry(5, -k * dir * 1.7 * 3 / Math.PI); stage(p, o); } else arms.forEach(e => e.classList.remove('on')); put(six, o); put($('.arms h2'), o); night.arm = -1;
-      put(s.words, w, s.sw * (1 - w) * 80); stage(s, w); down.see(0);
+      /* on a phone the first year rises exactly where the words stand, so they leave before it comes */ const off = tall ? ramp(s.arr + 112, s.arr + 222, u) : 0; put(s.words, w * (1 - off), s.sw * (1 - w) * 80, off * -46); stage(s, w * (1 - off)); down.see(0);
     },
     flow(s, u) {
       const y = u + s.top, p = S[s.i - 1], mid = y + H * .53, m = s.marks, n = m.length, nj = n - 1; let i = 0; while (i < nj && mid > m[i + 1]) i++;
@@ -325,7 +325,7 @@ export function film({ $, $$, plain, rail }) {
       if (e[0] > -90) {
         /* eleven steps through the sky, then down to the snow */
         const F = f < nj - 1 ? (f + 1) / nj * 226 : mix(226, LAST, clamp(f - nj + 1) * .55 + clamp((y - s.about) / H) * .45);
-        sky(F, skyLook(F)); const wo = 1 - ramp(0, H * .34, u); if (p.words && wo) { put(p.words, wo, 0, -u * .9); stage(p, wo); }
+        sky(F, skyLook(F)); const wo = tall ? 0 : 1 - ramp(0, H * .34, u); if (p.words && wo) { put(p.words, wo, 0, -u * .9); stage(p, wo); }
         flake(g.x, Math.min(g.y + ramp(0, 90, y - s.about) * 50, e[0] - g.s * 316), g.s, g.f, 1, f < nj ? Math.sin(Math.PI * clamp((fr - .12) / .76)) * .5 : 0, f * .55);
       } else last = null;
       if (!tall) {
